@@ -5,198 +5,266 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dra. Nathalia Bovolon · Harmonização orofacial em Cuiabá</title>
-<meta name="description" content="Dra. Nathalia Bovolon, cirurgiã-dentista (CRO-MT 8903), harmonização orofacial em Cuiabá-MT. Avaliação do rosto inteiro e plano em etapas.">
-<meta name="theme-color" content="#3E1013">
-<link rel="stylesheet" href="assets/site.css">
+<meta name="description" content="Dra. Nathalia Bovolon, cirurgiã-dentista (CRO-MT 8903). Harmonização orofacial em Cuiabá-MT: avaliação do rosto inteiro e plano em etapas, com o método Face Frame.">
+<meta name="theme-color" content="#2A0B0D">
+<link rel="preload" href="assets/fonts/BeigeCulture-Regular.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="assets/v3.css">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('nb-intro'))document.documentElement.classList.add('sem-intro')}catch(e){}</script>
 </head>
 <body>
-<header class="topo" id="topo">
-  <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Início · Dra. Nathalia Bovolon"><img src="assets/img/logo-nathalia.svg" alt="Nathalia Bovolon"></a>
-    <nav class="nav" aria-label="Principal">
-      <a href="index.html">Início</a>
-      <a href="resultados.html">Resultados</a>
-      <a href="face-frame.html">Face Frame</a>
-      <a href="#duvidas">Dúvidas</a>
-      <a href="mentoria.html">Para profissionais</a>
-      <a class="cta rubi" data-wa="Olá! Vim pelo site da Dra. Nathalia e quero agendar uma avaliação." href="#">Agendar avaliação</a>
-    </nav>
-    <button class="burger" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
-  </div>
-</header>
-<div class="gaveta" aria-hidden="true">
-  <span class="grupo">Pacientes</span>
-  <a class="item" href="index.html">Início</a>
-  <a class="item" href="resultados.html">Antes e depois</a>
-  <a class="item" href="face-frame.html">Como funciona</a>
-  <a class="item" href="index.html#duvidas">Dúvidas</a>
-  <a class="item" href="index.html#onde">Onde estamos</a>
-  <span class="grupo">Profissionais</span>
-  <a class="item" href="mentoria.html">Mentoria Face Frame</a>
-  <a class="cta" data-wa="Olá! Vim pelo site da Dra. Nathalia e quero agendar uma avaliação." href="#"><span>Agendar minha avaliação</span><i class="pulse" aria-hidden="true"></i></a>
+
+<!-- abertura (uma vez por visita) -->
+<div class="intro" aria-hidden="true">
+  <div class="intro__palavras"><span>Estrutura</span><span>Equilíbrio</span><span>Identidade</span></div>
+  <span class="intro__logo marca"></span>
 </div>
+
+<!-- cursor (só com mouse) -->
+<div class="cursor" aria-hidden="true"><span class="cursor__rotulo"></span></div>
+
+<header class="topo" id="topo">
+  <a class="topo__logo" href="#inicio" aria-label="Dra. Nathalia Bovolon, início"><span class="marca"></span></a>
+  <nav class="topo__nav" aria-label="Principal">
+    <a href="#clinica">A Clínica</a>
+    <a href="#dra">Dra. Nathalia</a>
+    <a href="#procedimentos">Procedimentos</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#duvidas">Dúvidas</a>
+    <a href="#onde">Onde estamos</a>
+  </nav>
+  <a class="btn btn--topo ima" data-wa="Olá! Vim pelo site da Dra. Nathalia e quero agendar uma avaliação." href="#"><span>Agendar avaliação</span></a>
+  <button class="topo__menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="menu__nav" aria-label="Menu">
+    <a href="#clinica"><em>01</em>A Clínica</a>
+    <a href="#dra"><em>02</em>Dra. Nathalia</a>
+    <a href="#procedimentos"><em>03</em>Procedimentos</a>
+    <a href="#resultados"><em>04</em>Resultados</a>
+    <a href="#duvidas"><em>05</em>Dúvidas</a>
+    <a href="#onde"><em>06</em>Onde estamos</a>
+  </nav>
+  <a class="btn btn--cheio" data-wa="Olá! Vim pelo site da Dra. Nathalia e quero agendar uma avaliação." href="#"><span>Agendar avaliação</span></a>
+  <a class="menu__pro" href="mentoria.html">É cirurgiã-dentista? Mentoria Face Frame <span class="seta">→</span></a>
+</div>
+
 <main>
 
-<!-- 1 · PRIMEIRA TELA: quem é + o que ela resolve + uma ação -->
-<section class="hero v2" id="inicio">
-  <div class="wrap">
-    <div>
-      <div class="quem">
-        <img src="assets/site/dra-hero.jpg" alt="Dra. Nathalia Bovolon">
-        <div><b>Dra. Nathalia Bovolon</b><span>Cirurgiã-dentista · CRO-MT 8903</span></div>
-      </div>
-      <p class="eyebrow">Harmonização orofacial · Cuiabá–MT</p>
-      <h1 class="display">Rosto no lugar, natural. <em>Com cara de você.</em></h1>
-      <p class="lead">A Dra. avalia o rosto inteiro, não um ponto isolado, e monta um plano em etapas pensado para você parecer descansada, não “feita”.</p>
-      <div class="hero-acoes">
-        <a class="cta" data-wa="Olá! Vim pelo site da Dra. Nathalia e quero agendar uma avaliação." href="#"><span>Agendar minha avaliação</span><i class="pulse" aria-hidden="true"></i></a>
-        <a class="ver" href="#resultados">Ver antes e depois <span class="seta">↓</span></a>
-      </div>
-      <ul class="confia">
-        <li><b>Desde 2021</b> em harmonização orofacial</li>
-        <li><b>+48 mil</b> no Instagram</li>
-        <li><b>Cuiabá</b> e pacientes de outras cidades</li>
-      </ul>
+<!-- 1 · HERO -->
+<section class="hero" id="inicio">
+  <div class="hero__fundo" data-parallax><img src="assets/site/textura-1.jpg" alt=""></div>
+  <div class="grao" aria-hidden="true"></div>
+  <div class="hero__conteudo">
+    <p class="hero__olho">Dra. Nathalia Bovolon · Cirurgiã-dentista · CRO-MT 8903</p>
+    <h1 class="hero__titulo revela"><span class="l"><span>Rosto no lugar,</span></span><span class="l"><span>natural. <em>Com cara</em></span></span><span class="l"><span><em>de você.</em></span></span></h1>
+    <p class="hero__lead sobe">Harmonização orofacial em Cuiabá com o método Face Frame: uma leitura do rosto inteiro para montar um plano em etapas, respeitando as suas proporções e a sua identidade.</p>
+    <div class="hero__acoes sobe">
+      <a class="btn btn--claro ima" data-wa="Olá! Vim pelo site da Dra. Nathalia e quero agendar uma avaliação." href="#"><span>Agendar avaliação</span></a>
+      <a class="hero__mais" href="#clinica">Conheça a NB Clinic <span aria-hidden="true">↓</span></a>
     </div>
-    <figure class="hero-foto">
-      <img src="assets/site/dra-hero.jpg" alt="Dra. Nathalia Bovolon na NB Clinic" fetchpriority="high">
-      <figcaption class="tag"><div><b>Dra. Nathalia Bovolon</b>Cirurgiã-dentista</div><span>CRO-MT 8903</span></figcaption>
-    </figure>
   </div>
+  <span class="hero__marca" aria-hidden="true">Nathalia</span>
 </section>
 
-<!-- 2 · IDENTIFICAÇÃO: ela se reconhece antes de ver solução -->
-<section class="sec reconhece" id="reconhece">
-  <div class="wrap">
-    <p class="eyebrow">Você se reconhece?</p>
-    <h2 class="display h2">Talvez não seja <em>um ponto só.</em></h2>
-    <div class="dores">
-      <div class="dor sobe"><b>Você se olha e parece cansada</b><span>mesmo depois de uma boa noite de sono.</span></div>
-      <div class="dor sobe"><b>O contorno do rosto foi caindo</b><span>e a maquiagem já não resolve.</span></div>
-      <div class="dor sobe"><b>Você tem medo de ficar artificial</b><span>e por isso vai adiando.</span></div>
-      <div class="dor sobe"><b>Já fez algo e não gostou</b><span>ou ficou diferente de você.</span></div>
-    </div>
-    <p class="ponte-tx">Na maioria das vezes, o que muda é a estrutura que sustenta o rosto. Por isso a avaliação olha o conjunto antes de decidir qualquer coisa.</p>
-    <a class="btn-linha" data-wa="Olá! Me identifiquei com o que li no site e quero entender o que faz sentido para o meu rosto." href="#">Quero entender o meu caso <span class="seta">→</span></a>
+<!-- 2 · FAIXA -->
+<div class="faixa" aria-hidden="true">
+  <div class="faixa__trilho">
+    <span>Estrutura <i>·</i> Equilíbrio <i>·</i> Identidade <i>·</i> Estrutura <i>·</i> Equilíbrio <i>·</i> Identidade <i>·</i> </span>
+    <span>Estrutura <i>·</i> Equilíbrio <i>·</i> Identidade <i>·</i> Estrutura <i>·</i> Equilíbrio <i>·</i> Identidade <i>·</i> </span>
   </div>
-</section>
+</div>
 
-<!-- 3 · PROVA: casos reais, cada um com contexto -->
-<section class="sec resultados" id="resultados">
-  <div class="wrap">
-    <div class="casos-topo">
-      <div>
-        <p class="eyebrow">Casos da Dra. Nathalia</p>
-        <h2 class="display h2">Antes <em>e depois.</em></h2>
-      </div>
-      <div class="setas"><button data-dir="-1" aria-label="Caso anterior">←</button><button data-dir="1" aria-label="Próximo caso">→</button></div>
-    </div>
-    <p class="dica-arraste">Arraste a barra no meio da foto para comparar</p>
-    <div class="carrossel" id="carrossel">
-<div class="caso"><div class="ba"><img src="assets/site/caso1-antes.jpg" alt="Antes, caso 1" loading="lazy"><img class="depois" src="assets/site/caso1-depois.jpg" alt="Depois, caso 1" loading="lazy"><span class="rot a">Antes</span><span class="rot d">Depois</span><div class="linha-ba"></div><div class="puxador">‹ ›</div><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois, caso 1"></div><p class="cap">Caso clínico · planejamento Face Frame</p></div>
-<div class="caso"><div class="ba"><img src="assets/site/caso2-antes.jpg" alt="Antes, caso 2" loading="lazy"><img class="depois" src="assets/site/caso2-depois.jpg" alt="Depois, caso 2" loading="lazy"><span class="rot a">Antes</span><span class="rot d">Depois</span><div class="linha-ba"></div><div class="puxador">‹ ›</div><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois, caso 2"></div><p class="cap">Caso clínico · planejamento Face Frame</p></div>
-<div class="caso"><div class="ba"><img src="assets/site/caso3-antes.jpg" alt="Antes, caso 3" loading="lazy"><img class="depois" src="assets/site/caso3-depois.jpg" alt="Depois, caso 3" loading="lazy"><span class="rot a">Antes</span><span class="rot d">Depois</span><div class="linha-ba"></div><div class="puxador">‹ ›</div><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois, caso 3"></div><p class="cap">Caso clínico · planejamento Face Frame</p></div>
-<div class="caso"><div class="ba"><img src="assets/site/caso4-antes.jpg" alt="Antes, caso 4" loading="lazy"><img class="depois" src="assets/site/caso4-depois.jpg" alt="Depois, caso 4" loading="lazy"><span class="rot a">Antes</span><span class="rot d">Depois</span><div class="linha-ba"></div><div class="puxador">‹ ›</div><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois, caso 4"></div><p class="cap">Caso clínico · planejamento Face Frame</p></div>
-<div class="caso"><div class="ba"><img src="assets/site/caso5-antes.jpg" alt="Antes, caso 5" loading="lazy"><img class="depois" src="assets/site/caso5-depois.jpg" alt="Depois, caso 5" loading="lazy"><span class="rot a">Antes</span><span class="rot d">Depois</span><div class="linha-ba"></div><div class="puxador">‹ ›</div><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois, caso 5"></div><p class="cap">Caso clínico · planejamento Face Frame</p></div>
-<div class="caso"><div class="ba"><img src="assets/site/caso7-antes.jpg" alt="Antes, caso 6" loading="lazy"><img class="depois" src="assets/site/caso7-depois.jpg" alt="Depois, caso 6" loading="lazy"><span class="rot a">Antes</span><span class="rot d">Depois</span><div class="linha-ba"></div><div class="puxador">‹ ›</div><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois, caso 6"></div><p class="cap">Caso clínico · planejamento Face Frame</p></div>
-    </div>
-    <div class="pontos" id="pontos" aria-hidden="true"></div>
-    <p class="aviso">Imagens de pacientes da Dra. Nathalia, publicadas com autorização por escrito. O resultado varia conforme anatomia e avaliação individual.</p>
-    <a class="vermais" href="resultados.html">Ver todos os casos e vídeos <span class="seta">→</span></a>
-  </div>
-</section>
-
-<!-- 4 · MÉTODO: por que não fica artificial -->
-<section class="sec bloco-vinho" id="face-frame">
-  <div class="wrap">
-    <div>
-      <p class="eyebrow" style="color:var(--rose-claro)">O método Face Frame</p>
-      <h2 class="display h3" style="margin-top:16px">Estruturar antes de preencher. <em>Na ordem certa.</em></h2>
-      <p class="lead">Face Frame é a forma como a Dra. planeja o tratamento: procedimentos reconhecidos, aplicados na sequência que respeita a proporção do seu rosto. É isso que evita o aspecto “feito”.</p>
-      <ol class="camadas">
-        <li><b>Estrutura</b><span>primeiro o que sustenta: contorno e apoio</span></li>
-        <li><b>Pele</b><span>qualidade, viço e firmeza</span></li>
-        <li><b>Refino</b><span>detalhe só no final, na dose certa</span></li>
-      </ol>
-      <a class="vermais" href="face-frame.html">Entender o Face Frame <span class="seta">→</span></a>
-    </div>
-    <div class="video-ba sobe">
-      <video src="assets/video/hero-ba.mp4" poster="assets/video/hero-ba.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Paciente da Dra. Nathalia, antes e depois"></video>
-      <span class="rot">Paciente real · antes e depois</span>
+<!-- 3 · A CLÍNICA -->
+<section class="sec clinica" id="clinica">
+  <div class="caixa">
+    <p class="tag sobe">A Clínica</p>
+    <p class="clinica__grande palavras">A NB Clinic nasceu de outro jeito de olhar a harmonização: não como o tratamento de pontos soltos, mas como o planejamento do rosto inteiro.</p>
+    <p class="clinica__media palavras">Estrutura, proporções, pele e expressão são lidas juntas, numa mesma avaliação. O plano respeita o que já existe e cuida do que faz de você, você.</p>
+    <div class="pilares">
+      <div class="pilar sobe"><p class="pilar__nome">Estrutura</p><h3>Primeiro o que sustenta.</h3><p>Contorno e apoio vêm antes do detalhe. É o que devolve o ar descansado sem mudar quem você é.</p></div>
+      <div class="pilar sobe"><p class="pilar__nome">Equilíbrio</p><h3>O rosto inteiro, uma lógica só.</h3><p>Nenhuma região é tratada sozinha. Cada etapa do plano conversa com as outras e com as suas proporções.</p></div>
+      <div class="pilar sobe"><p class="pilar__nome">Identidade</p><h3>Nem tudo o que dá para fazer precisa ser feito.</h3><p>Saber o que preservar faz parte do resultado. Se algo não faz sentido para o seu rosto, a Dra. diz.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 5 · QUEM CUIDA -->
-<section class="sec" id="dra">
-  <div class="wrap dra-grid">
-    <figure class="dra-foto sobe"><img src="assets/site/dra-arte.jpg" alt="Dra. Nathalia Bovolon" loading="lazy"></figure>
-    <div class="dra-tx">
-      <p class="eyebrow">Quem cuida de você</p>
-      <h2 class="display">Dra. Nathalia <em>Bovolon</em></h2>
-      <p class="cro">CIRURGIÃ-DENTISTA · CRO-MT 8903</p>
-      <p class="bio">Formada em 2019, atua em harmonização orofacial desde 2021. Em 2024 abriu a NB Clinic, em Cuiabá. Criou o Face Frame porque não acredita em “padrão de rosto”: cada paciente tem um diagnóstico, um plano e um ritmo.</p>
-      <ul class="lista">
-        <li>Ela mesma faz a sua avaliação e o seu tratamento</li>
+<!-- 4 · MÉTODO -->
+<section class="sec metodo" id="metodo">
+  <div class="caixa metodo__grade">
+    <figure class="metodo__foto sobe"><img src="assets/site/dra-consulta.jpg" alt="Dra. Nathalia em consulta de avaliação na NB Clinic" loading="lazy"></figure>
+    <div class="metodo__texto">
+      <h2 class="metodo__titulo revela"><span class="l"><span>Estruturar antes</span></span><span class="l"><span>de preencher.</span></span><span class="l"><span>Na ordem certa.</span></span></h2>
+      <p class="sobe">O Face Frame é a forma como a Dra. Nathalia planeja cada tratamento: procedimentos reconhecidos, aplicados numa sequência que respeita a proporção do rosto. É o que evita o aspecto “feito”.</p>
+      <a class="tag tag--link sobe" href="face-frame.html">Método Face Frame <span class="seta">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · A DRA. -->
+<section class="sec dra" id="dra">
+  <div class="caixa dra__grade">
+    <figure class="dra__foto sobe"><img src="assets/site/dra-hero.jpg" alt="Dra. Nathalia Bovolon na NB Clinic" loading="lazy"></figure>
+    <div class="dra__texto">
+      <p class="tag sobe">Quem conduz</p>
+      <h2 class="dra__nome revela"><span class="l"><span>Dra. Nathalia</span></span><span class="l"><span><em>Bovolon</em></span></span></h2>
+      <p class="dra__cro sobe">Cirurgiã-dentista · CRO-MT 8903</p>
+      <p class="dra__bio sobe">Formada em 2019, atua em harmonização orofacial desde 2021. Em 2024 abriu a NB Clinic, em Cuiabá. Criou o Face Frame porque não acredita em padrão de rosto: cada paciente tem um diagnóstico, um plano e um ritmo. Atende pacientes de Cuiabá e de várias cidades de Mato Grosso.</p>
+      <ul class="dra__lista sobe">
+        <li>Harmonização orofacial desde 2021</li>
         <li>Criadora do planejamento Face Frame</li>
         <li>Ensina o método a outras cirurgiãs-dentistas</li>
       </ul>
-      <a class="btn-linha" data-wa="Olá! Vim pelo site e quero agendar uma avaliação com a Dra. Nathalia." href="#">Agendar com a Dra. <span class="seta">→</span></a>
+      <a class="btn btn--linha ima sobe" data-wa="Olá! Vim pelo site e quero agendar uma avaliação com a Dra. Nathalia." href="#"><span>Agendar avaliação</span></a>
     </div>
   </div>
 </section>
 
-<!-- 6 · A PRIMEIRA CONSULTA: tira o medo do primeiro passo -->
-<section class="sec escuro" id="como">
-  <div class="wrap como-grid">
-    <div>
-      <p class="eyebrow">A primeira consulta</p>
-      <h2 class="display h2">Uma avaliação é um plano, <em>não um compromisso.</em></h2>
-      <p class="lead">Você não precisa chegar sabendo o que fazer. Sai sabendo o que faz sentido, em que ordem e por quê, e decide com calma.</p>
-      <div class="etapas">
-        <div class="etapa"><span class="n">01</span><h3>Conversa</h3><p>O que te incomoda e o que você não quer mudar.</p></div>
-        <div class="etapa"><span class="n">02</span><h3>Análise do rosto</h3><p>Proporções, estrutura e pele, com fotos.</p></div>
-        <div class="etapa"><span class="n">03</span><h3>Seu plano</h3><p>Etapas, prioridades e investimento, por escrito.</p></div>
-        <div class="etapa"><span class="n">04</span><h3>Você decide</h3><p>Sem pressão para fazer nada no mesmo dia.</p></div>
-      </div>
-      <p class="consulta-nota">Mora em outra cidade? Conte pelo WhatsApp e a equipe organiza datas para você resolver tudo em poucas visitas.</p>
-      <a class="cta" data-wa="Olá! Quero agendar a primeira consulta de avaliação com a Dra. Nathalia." href="#"><span>Agendar a primeira consulta</span><i class="pulse" aria-hidden="true"></i></a>
-    </div>
-    <figure class="como-foto sobe"><img src="assets/site/dra-consulta.jpg" alt="Dra. Nathalia em consulta de avaliação" loading="lazy"></figure>
+<!-- 6 · PROCEDIMENTOS -->
+<section class="sec procs" id="procedimentos">
+  <div class="caixa">
+    <p class="tag sobe">Procedimentos</p>
+    <h2 class="titulo revela"><span class="l"><span>O que</span></span><span class="l"><span><em>fazemos.</em></span></span></h2>
+    <p class="sub sobe">Cada procedimento entra no plano por uma razão que você entende. A indicação sai da avaliação, nunca do catálogo.</p>
+    <ul class="procs__lista">
+      <li><a class="proc" data-img="assets/site/dra-arte.jpg" data-wa="Olá! Vim pelo site e quero saber sobre harmonização full face (Face Frame)." href="#"><span class="proc__n">01</span><span class="proc__nome">Harmonização full face</span><span class="proc__desc">Avaliação do rosto inteiro e plano em etapas</span><span class="proc__seta" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M7 4h9v9" stroke="currentColor" stroke-width="1.4"/></svg></span></a></li>
+      <li><a class="proc" data-img="assets/site/textura-1.jpg" data-wa="Olá! Vim pelo site e quero saber sobre preenchimento com ácido hialurônico." href="#"><span class="proc__n">02</span><span class="proc__nome">Preenchimento</span><span class="proc__desc">Ácido hialurônico para repor volume e sustentação</span><span class="proc__seta" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M7 4h9v9" stroke="currentColor" stroke-width="1.4"/></svg></span></a></li>
+      <li><a class="proc" data-img="assets/site/dra-pb.jpg" data-wa="Olá! Vim pelo site e quero saber sobre toxina botulínica." href="#"><span class="proc__n">03</span><span class="proc__nome">Toxina botulínica</span><span class="proc__desc">Linhas de expressão, preservando o movimento</span><span class="proc__seta" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M7 4h9v9" stroke="currentColor" stroke-width="1.4"/></svg></span></a></li>
+      <li><a class="proc" data-img="assets/site/textura-3.jpg" data-wa="Olá! Vim pelo site e quero saber sobre bioestimulador de colágeno." href="#"><span class="proc__n">04</span><span class="proc__nome">Bioestimulador de colágeno</span><span class="proc__desc">Estímulo do próprio colágeno, com efeito gradual</span><span class="proc__seta" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M7 4h9v9" stroke="currentColor" stroke-width="1.4"/></svg></span></a></li>
+      <li><a class="proc" data-img="assets/site/clinica-parede.jpg" data-wa="Olá! Vim pelo site e quero saber sobre preenchimento de lábios." href="#"><span class="proc__n">05</span><span class="proc__nome">Lábios</span><span class="proc__desc">Contorno e hidratação na proporção do seu rosto</span><span class="proc__seta" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M7 4h9v9" stroke="currentColor" stroke-width="1.4"/></svg></span></a></li>
+      <li><a class="proc" data-img="assets/site/textura-2.jpg" data-wa="Olá! Vim pelo site e quero saber sobre rinomodelação." href="#"><span class="proc__n">06</span><span class="proc__nome">Rinomodelação</span><span class="proc__desc">Ajuste do perfil do nariz sem cirurgia</span><span class="proc__seta" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M7 4h9v9" stroke="currentColor" stroke-width="1.4"/></svg></span></a></li>
+    </ul>
+  </div>
+  <div class="procs__previa" aria-hidden="true"><img alt=""></div>
+</section>
+
+<!-- 7 · RESULTADOS -->
+<section class="sec resultados" id="resultados">
+  <div class="caixa">
+    <p class="tag sobe">Resultados</p>
+    <h2 class="titulo revela"><span class="l"><span>Casos</span></span><span class="l"><span><em>reais.</em></span></span></h2>
+    <p class="sub sobe">Pacientes da própria Dra. Nathalia, publicadas com autorização por escrito. Cada foto leva o nome e o CRO da responsável.</p>
+  </div>
+  <div class="carrossel sobe">
+    <button class="carrossel__seta carrossel__seta--ant" data-dir="-1" aria-label="Caso anterior"><svg viewBox="0 0 20 20" fill="none"><path d="M12.5 4 6.5 10l6 6" stroke="currentColor" stroke-width="1.4"/></svg></button>
+    <ul class="carrossel__trilho" id="trilho">
+      <li class="caso"><figure class="caso__par"><img src="assets/site/caso1-antes.jpg" alt="Caso 1, antes" loading="lazy"><img src="assets/site/caso1-depois.jpg" alt="Caso 1, depois" loading="lazy"><figcaption class="pilula pilula--a">Antes</figcaption><figcaption class="pilula pilula--d">Depois</figcaption></figure></li>
+      <li class="caso"><figure class="caso__par"><img src="assets/site/caso2-antes.jpg" alt="Caso 2, antes" loading="lazy"><img src="assets/site/caso2-depois.jpg" alt="Caso 2, depois" loading="lazy"><figcaption class="pilula pilula--a">Antes</figcaption><figcaption class="pilula pilula--d">Depois</figcaption></figure></li>
+      <li class="caso"><figure class="caso__par"><img src="assets/site/caso3-antes.jpg" alt="Caso 3, antes" loading="lazy"><img src="assets/site/caso3-depois.jpg" alt="Caso 3, depois" loading="lazy"><figcaption class="pilula pilula--a">Antes</figcaption><figcaption class="pilula pilula--d">Depois</figcaption></figure></li>
+      <li class="caso"><figure class="caso__par"><img src="assets/site/caso4-antes.jpg" alt="Caso 4, antes" loading="lazy"><img src="assets/site/caso4-depois.jpg" alt="Caso 4, depois" loading="lazy"><figcaption class="pilula pilula--a">Antes</figcaption><figcaption class="pilula pilula--d">Depois</figcaption></figure></li>
+      <li class="caso"><figure class="caso__par"><img src="assets/site/caso5-antes.jpg" alt="Caso 5, antes" loading="lazy"><img src="assets/site/caso5-depois.jpg" alt="Caso 5, depois" loading="lazy"><figcaption class="pilula pilula--a">Antes</figcaption><figcaption class="pilula pilula--d">Depois</figcaption></figure></li>
+      <li class="caso"><figure class="caso__par"><img src="assets/site/caso7-antes.jpg" alt="Caso 6, antes" loading="lazy"><img src="assets/site/caso7-depois.jpg" alt="Caso 6, depois" loading="lazy"><figcaption class="pilula pilula--a">Antes</figcaption><figcaption class="pilula pilula--d">Depois</figcaption></figure></li>
+    </ul>
+    <button class="carrossel__seta carrossel__seta--prox" data-dir="1" aria-label="Próximo caso"><svg viewBox="0 0 20 20" fill="none"><path d="m7.5 4 6 6-6 6" stroke="currentColor" stroke-width="1.4"/></svg></button>
+  </div>
+  <div class="caixa">
+    <p class="aviso">O resultado varia conforme anatomia, indicação e avaliação individual, e não pode ser garantido.</p>
+    <a class="btn btn--linha ima" href="resultados.html"><span>Ver todos os casos e vídeos</span></a>
   </div>
 </section>
 
-<!-- 7 · OBJEÇÕES -->
-<section class="sec" id="duvidas">
-  <div class="wrap faq-grid">
-    <div>
-      <p class="eyebrow">Dúvidas</p>
-      <h2 class="display h2">O que todo mundo <em>pergunta.</em></h2>
-      <p class="lead">Não achou a sua? Pergunte direto à equipe.</p>
-      <a class="btn-linha" style="margin-top:24px" data-wa="Olá! Tenho uma dúvida antes de agendar:" href="#">Perguntar no WhatsApp <span class="seta">→</span></a>
-    </div>
-    <div>
-      <div class="faq">
-<details open><summary>Vou ficar artificial?</summary><p>É o maior medo, e é por isso que o planejamento começa pelo rosto inteiro. Estruturar antes de preencher e respeitar as suas proporções é o que evita o aspecto “feito”. Se algo não fizer sentido para você, a Dra. fala.</p></details>
-<details><summary>Dói?</summary><p>Há um desconforto que varia por região. São usados anestésicos e técnicas para deixar o procedimento confortável; a sensação costuma ser leve e rápida.</p></details>
-<details><summary>Quanto tempo dura?</summary><p>Depende do produto, da região e do seu organismo. No acompanhamento você sabe quando e por que manter.</p></details>
-<details><summary>É seguro?</summary><p>Os procedimentos são feitos pela própria Dra., cirurgiã-dentista habilitada, com produtos registrados na Anvisa, depois de avaliar o seu histórico de saúde. Como todo procedimento, há riscos, e eles são explicados antes, na avaliação.</p></details>
-<details><summary>Quanto custa?</summary><p>Depende do que o seu rosto precisa. Por isso o valor é passado na avaliação, junto com o plano, para você saber exatamente o que está contratando e decidir com calma.</p></details>
-<details><summary>Moro em outra cidade. Como funciona?</summary><p>Muitas pacientes vêm de fora. A equipe combina as datas pelo WhatsApp para concentrar a avaliação e as sessões em poucas viagens.</p></details>
-<details><summary>Preciso fazer tudo de uma vez?</summary><p>Não. O plano é em etapas e no seu ritmo. Você pode começar pelo que mais incomoda.</p></details>
-      </div>
-      <a class="vermais" href="face-frame.html#duvidas">Ver mais dúvidas <span class="seta">→</span></a>
+<!-- 8 · DIFERENCIAIS -->
+<section class="sec valores" id="diferenciais">
+  <div class="valores__fundo"><img src="assets/site/textura-3.jpg" alt="" loading="lazy"></div>
+  <div class="grao" aria-hidden="true"></div>
+  <div class="caixa">
+    <p class="tag sobe">Diferenciais</p>
+    <h2 class="titulo revela"><span class="l"><span>Como</span></span><span class="l"><span><em>trabalhamos.</em></span></span></h2>
+    <div class="valores__grade">
+      <div class="valor sobe"><h3>A própria Dra. do começo ao fim</h3><p>Quem avalia é quem planeja e quem faz. Você não é passada de mão em mão.</p></div>
+      <div class="valor sobe"><h3>Plano em etapas, por escrito</h3><p>Você sai da avaliação sabendo o que fazer, em que ordem e o investimento, sem pressão para decidir na hora.</p></div>
+      <div class="valor sobe"><h3>Critério para não indicar</h3><p>Se um procedimento não faz sentido para o seu rosto, ele fica de fora. E isso é dito na consulta.</p></div>
+      <div class="valor sobe"><h3>Segurança em cada etapa</h3><p>Histórico de saúde avaliado antes, produtos com registro na Anvisa e acompanhamento depois de cada sessão.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 8 · FECHAMENTO: a pessoa diz o que quer e a mensagem já vai pronta -->
+<!-- 9 · COMO FUNCIONA -->
+<section class="sec consulta" id="consulta">
+  <div class="caixa">
+    <p class="tag sobe">Como funciona</p>
+    <h2 class="titulo revela"><span class="l"><span>Uma avaliação é um plano,</span></span><span class="l"><span><em>não um compromisso.</em></span></span></h2>
+    <p class="sub sub--largo sobe">Harmonização é construção. Cada etapa prepara a próxima, no ritmo que o seu rosto pede, até o ponto em que você se sente bem. O caminho é gradual por escolha, porque mudança em degraus grandes é o que deixa o rosto artificial.</p>
+    <ol class="passos">
+      <li class="passo sobe"><span class="passo__n">01</span><h3>Antes</h3><p>Pelo WhatsApp, você conta o que te incomoda e marca o melhor horário.</p></li>
+      <li class="passo sobe"><span class="passo__n">02</span><h3>A avaliação</h3><p>Conversa, histórico de saúde e análise do rosto inteiro, com fotos de frente e de perfil.</p></li>
+      <li class="passo sobe"><span class="passo__n">03</span><h3>O seu plano</h3><p>A Dra. mostra o que vê, explica de onde vem cada queixa e apresenta as etapas. Inclusive o que ela não faria.</p></li>
+      <li class="passo sobe"><span class="passo__n">04</span><h3>Você decide</h3><p>Com o plano e o investimento por escrito, você começa quando e por onde quiser.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 10 · QUEM VEM DE FORA -->
+<section class="sec longe" id="de-fora">
+  <div class="caixa">
+    <p class="tag sobe">Quem vem de fora</p>
+    <h2 class="titulo revela"><span class="l"><span>Pacientes que vêm</span></span><span class="l"><span><em>até Cuiabá.</em></span></span></h2>
+    <p class="sub sub--largo sobe">Muitas pacientes da Dra. Nathalia moram em outras cidades de Mato Grosso, como Sinop, Sorriso, Lucas do Rio Verde e Tangará da Serra. Para elas, o atendimento é organizado em torno do tempo que têm na cidade.</p>
+    <div class="longe__grade">
+      <div class="sobe"><h3>Conversa antes da viagem</h3><p>Você manda pelo WhatsApp o que te incomoda e chega com a avaliação já marcada.</p></div>
+      <div class="sobe"><h3>Poucas viagens</h3><p>Avaliação e sessões concentradas nos dias em que você está em Cuiabá, sempre que o plano permitir.</p></div>
+      <div class="sobe"><h3>Fácil de chegar</h3><p>A clínica fica no Santa Rosa Tower, na Av. Miguel Sutil, uma das principais avenidas da cidade.</p></div>
+    </div>
+    <a class="btn btn--claro ima sobe" data-wa="Olá! Moro em outra cidade e quero organizar minha avaliação com a Dra. Nathalia." href="#"><span>Organizar minha vinda</span></a>
+  </div>
+</section>
+
+<!-- 11 · DÚVIDAS -->
+<section class="sec faq" id="duvidas">
+  <div class="caixa">
+    <p class="tag sobe">Perguntas frequentes</p>
+    <h2 class="titulo revela"><span class="l"><span>O que mais</span></span><span class="l"><span><em>nos perguntam.</em></span></span></h2>
+    <dl class="faq__lista">
+      <div class="faq__item sobe"><dt>Vou ficar com aparência artificial?</dt><dd>O aspecto artificial vem de excesso e de indicação errada, não do procedimento em si. Por isso o plano começa pelo rosto inteiro, com doses pensadas para a sua proporção e ajuste no retorno.</dd></div>
+      <div class="faq__item sobe"><dt>Dói?</dt><dd>Há um desconforto que varia por região e por técnica. São usados anestésicos para deixar o procedimento confortável. Lábios e olheiras costumam ser as áreas mais sensíveis.</dd></div>
+      <div class="faq__item sobe"><dt>Quanto tempo dura?</dt><dd>Depende do que foi feito, do produto, da região e do seu organismo. No acompanhamento você sabe quando e por que manter, sem acumular procedimento.</dd></div>
+      <div class="faq__item sobe"><dt>É reversível?</dt><dd>O preenchimento com ácido hialurônico pode ser dissolvido com uma enzima, se for preciso. A toxina botulínica não se remove, mas o efeito passa sozinho com o tempo. O bioestimulador não é reversível, e por isso a indicação dele é conversada com mais cuidado.</dd></div>
+      <div class="faq__item sobe"><dt>Quando posso voltar à rotina?</dt><dd>Na maior parte dos casos, no mesmo dia. Pode haver inchaço nos primeiros dias e, às vezes, pequenos roxos. Se você tem um compromisso importante, vale marcar com antecedência.</dd></div>
+      <div class="faq__item sobe"><dt>É seguro?</dt><dd>Os procedimentos são feitos pela própria Dra., cirurgiã-dentista habilitada, com produtos registrados na Anvisa, depois de avaliar o seu histórico de saúde. Como todo procedimento, há riscos, e eles são explicados antes.</dd></div>
+      <div class="faq__item sobe"><dt>Quanto custa?</dt><dd>Depende do que o seu rosto precisa. Por isso o valor é passado na avaliação, junto com o plano por escrito, para você saber exatamente o que está contratando.</dd></div>
+      <div class="faq__item sobe"><dt>Preciso fazer tudo de uma vez?</dt><dd>Não. O plano é em etapas e no seu ritmo. Você pode começar pelo que mais incomoda.</dd></div>
+      <div class="faq__item sobe"><dt>Moro em outra cidade. Como funciona?</dt><dd>A equipe combina as datas pelo WhatsApp para concentrar a avaliação e as sessões em poucas viagens a Cuiabá.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 12 · PARA ASSISTIR ANTES -->
+<section class="sec assistir" id="videos">
+  <div class="caixa">
+    <p class="tag sobe">Para assistir antes</p>
+    <h2 class="titulo revela"><span class="l"><span>O que a Dra. explica</span></span><span class="l"><span><em>na consulta.</em></span></span></h2>
+    <p class="sub sobe">Vídeos curtos da Dra. Nathalia sobre como ela pensa cada rosto. A sua dúvida pode já estar respondida aqui.</p>
+    <div class="videos">
+      <button class="video sobe" data-src="assets/video/reel-natural.mp4"><span class="video__capa"><img src="assets/video/reel-natural.jpg" alt="" loading="lazy"><span class="video__play" aria-hidden="true"></span></span><span class="video__tempo">43 s de vídeo</span><span class="video__titulo">O resultado natural não acontece por sorte</span></button>
+      <button class="video sobe" data-src="assets/video/reel-detalhe.mp4"><span class="video__capa"><img src="assets/video/reel-detalhe.jpg" alt="" loading="lazy"><span class="video__play" aria-hidden="true"></span></span><span class="video__tempo">1 min de vídeo</span><span class="video__titulo">Melhorar um detalhe não basta</span></button>
+      <button class="video sobe" data-src="assets/video/reel-envelhecer.mp4"><span class="video__capa"><img src="assets/video/reel-envelhecer.jpg" alt="" loading="lazy"><span class="video__play" aria-hidden="true"></span></span><span class="video__tempo">50 s de vídeo</span><span class="video__titulo">Envelhecer com a sua melhor versão</span></button>
+      <button class="video sobe" data-src="assets/video/reel-tempo.mp4"><span class="video__capa"><img src="assets/video/reel-tempo.jpg" alt="" loading="lazy"><span class="video__play" aria-hidden="true"></span></span><span class="video__tempo">33 s de vídeo</span><span class="video__titulo">O que mais muda com o tempo</span></button>
+    </div>
+    <a class="pro sobe" href="mentoria.html"><span><small>É cirurgiã-dentista?</small><b>Mentoria Face Frame</b><span>Aprenda o planejamento da Dra. Nathalia em turma pequena.</span></span><span class="pro__seta" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- 13 · ONDE ESTAMOS -->
+<section class="sec onde" id="onde">
+  <div class="caixa onde__grade">
+    <div>
+      <p class="tag sobe">Onde estamos</p>
+      <h2 class="titulo revela"><span class="l"><span>Cuiabá,</span></span><span class="l"><span><em>Mato Grosso.</em></span></span></h2>
+      <p class="onde__end sobe">Santa Rosa Tower · sala 904<br>Av. Miguel Sutil, 8000 · Jardim Mariana<br>Cuiabá · MT</p>
+      <a class="btn btn--linha ima sobe" href="https://www.google.com/maps/search/?api=1&query=Santa+Rosa+Tower+Av.+Miguel+Sutil+8000+Cuiab%C3%A1" target="_blank" rel="noopener"><span>Ver no Google Maps</span></a>
+    </div>
+    <div class="onde__mapa sobe"><iframe title="Mapa da NB Clinic" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Santa+Rosa+Tower,+Av.+Miguel+Sutil,+8000,+Cuiab%C3%A1+-+MT&output=embed"></iframe></div>
+  </div>
+</section>
+
+<!-- 14 · CHAMADA FINAL -->
 <section class="final" id="final">
-  <img src="assets/site/clinica-sala.jpg" alt="" loading="lazy">
-  <div class="wrap">
-    <h2 class="display">Seu rosto, <em>do seu jeito.</em></h2>
-    <p>O que mais te incomoda hoje? Toque em uma ou mais opções e a mensagem já vai pronta para a equipe.</p>
-    <div class="chips" role="group" aria-label="O que mais te incomoda">
+  <div class="final__fundo"><img src="assets/site/textura-2.jpg" alt="" loading="lazy"></div>
+  <div class="grao" aria-hidden="true"></div>
+  <div class="final__conteudo">
+    <h2 class="final__titulo revela"><span class="l"><span>Seu rosto,</span></span><span class="l"><span><em>do seu jeito.</em></span></span></h2>
+    <p class="sobe">Comece pela avaliação. O que mais te incomoda hoje? Toque nas opções e a mensagem já vai pronta.</p>
+    <div class="chips sobe" role="group" aria-label="O que mais te incomoda">
       <button type="button" class="chip" aria-pressed="false">Ar de cansada</button>
       <button type="button" class="chip" aria-pressed="false">Contorno do rosto</button>
       <button type="button" class="chip" aria-pressed="false">Medo de ficar artificial</button>
@@ -204,46 +272,33 @@
       <button type="button" class="chip" aria-pressed="false">Pele e viço</button>
       <button type="button" class="chip" aria-pressed="false">Quero só conversar</button>
     </div>
-    <a class="cta" id="cta-final" data-base="Olá! Vim pelo site da Dra. Nathalia e quero agendar uma avaliação." href="#"><span>Enviar e agendar avaliação</span><i class="pulse" aria-hidden="true"></i></a>
-  </div>
-</section>
-
-<!-- 9 · PARA PROFISSIONAIS: discreto, sem roubar a paciente -->
-<section class="sec pro" id="profissionais">
-  <div class="wrap">
-    <a class="pro-card" href="mentoria.html">
-      <span><small>É cirurgiã-dentista?</small><b>Mentoria Face Frame</b><span class="txt">Aprenda o planejamento da Dra. Nathalia em turma pequena.</span></span>
-      <span class="seta">→</span>
-    </a>
-  </div>
-</section>
-
-<!-- 10 · ONDE ESTAMOS -->
-<section class="sec escuro" id="onde">
-  <div class="wrap onde">
-    <figure class="onde-foto sobe"><img src="assets/site/clinica-parede.jpg" alt="Parede da NB Clinic com o nome Nathalia Bovolon" loading="lazy"></figure>
-    <div>
-      <p class="eyebrow">Onde estamos</p>
-      <h2 class="display h2">NB <em>Clinic.</em></h2>
-      <p class="endereco"><b>Santa Rosa Tower · sala 904</b>Av. Miguel Sutil, 8000 · Jardim Mariana<br>Cuiabá–MT</p>
-      <a class="btn-linha" href="https://www.google.com/maps/search/?api=1&query=Santa+Rosa+Tower+Av.+Miguel+Sutil+8000+Cuiab%C3%A1" target="_blank" rel="noopener">Ver no Google Maps <span class="seta">↗</span></a>
-    </div>
+    <a class="btn btn--claro ima ima--forte sobe" id="cta-final" data-base="Olá! Vim pelo site da Dra. Nathalia e quero agendar uma avaliação." href="#"><span>Agendar avaliação</span></a>
   </div>
 </section>
 </main>
 
 <footer class="rodape">
-  <div class="wrap">
-    <div><img src="assets/img/logo-faceframe-por.svg" alt="Face Frame por Nathalia Bovolon"></div>
-    <div><b>NB Clinic</b><br>Santa Rosa Tower, sala 904<br>Av. Miguel Sutil, 8000 · Cuiabá–MT<br><a href="resultados.html">Resultados</a> · <a href="face-frame.html">Face Frame</a> · <a href="mentoria.html">Mentoria</a></div>
-    <div>Responsável técnica: <b>Dra. Nathalia Franzoi Bovolon</b><br>Cirurgiã-dentista · CRO-MT 8903<br><a href="https://www.instagram.com/dra.nathaliabovolon/" target="_blank" rel="noopener">@dra.nathaliabovolon</a> · © 2026 NB Clinic</div>
-    <p class="legal">Imagens de pacientes publicadas com autorização por escrito, conforme as normas do Conselho Federal de Odontologia. Resultados variam de pessoa para pessoa. Este site não substitui a avaliação presencial.</p>
+  <div class="caixa">
+    <div class="rodape__topo">
+      <span class="rodape__logo marca" role="img" aria-label="Nathalia Bovolon"></span>
+      <div class="rodape__cols">
+        <div><p class="rodape__rot">Endereço</p><p>Santa Rosa Tower, sala 904<br>Av. Miguel Sutil, 8000 · Cuiabá · MT</p></div>
+        <div><p class="rodape__rot">Responsável técnica</p><p>Dra. Nathalia Franzoi Bovolon<br>Cirurgiã-dentista · CRO-MT 8903</p></div>
+        <div><p class="rodape__rot">Agendamento</p><p><a class="sublinha" data-wa="Olá! Vim pelo site da Dra. Nathalia e quero agendar uma avaliação." href="#">WhatsApp ↗</a><br><a class="sublinha" href="https://www.instagram.com/dra.nathaliabovolon/" target="_blank" rel="noopener">@dra.nathaliabovolon ↗</a></p></div>
+      </div>
+    </div>
+    <span class="rodape__marca" aria-hidden="true">Nathalia</span>
+    <div class="rodape__base">
+      <p>© 2026 NB Clinic. Imagens de pacientes publicadas com autorização por escrito, conforme as normas do Conselho Federal de Odontologia. Resultados variam de pessoa para pessoa. Este site não substitui a avaliação presencial.</p>
+      <p class="rodape__lema"><em>Estrutura. Equilíbrio. Identidade.</em></p>
+    </div>
   </div>
 </footer>
 
-<div class="fixo">
-  <a class="cta" data-wa="Olá! Vim pelo site da Dra. Nathalia e quero agendar uma avaliação." href="#"><span>Agendar minha avaliação</span><i class="pulse" aria-hidden="true"></i></a>
-</div>
-<script src="assets/site.js"></script>
+<a class="fixo" data-wa="Olá! Vim pelo site da Dra. Nathalia e quero agendar uma avaliação." href="#"><span>Agendar avaliação</span></a>
+
+<div class="modal-video" hidden><button class="modal-video__fechar" aria-label="Fechar vídeo">×</button><video controls playsinline></video></div>
+
+<script src="assets/v3.js"></script>
 </body>
 </html>
