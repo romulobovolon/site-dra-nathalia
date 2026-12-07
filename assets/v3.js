@@ -111,7 +111,7 @@
     addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; cur.classList.add('on'); }, { passive: true });
     document.addEventListener('mouseleave', () => cur.classList.remove('on'));
     (function laco() { cx += (tx - cx) * .2; cy += (ty - cy) * .2; cur.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)'; requestAnimationFrame(laco); })();
-    const rotulos = [['.caso', 'Arraste'], ['.video', 'Assistir'], ['.proc', 'Falar']];
+    const rotulos = [['.carrossel .caso', 'Arraste'], ['.video', 'Assistir'], ['.proc', 'Falar']];
     rotulos.forEach(([sel, txt]) => document.querySelectorAll(sel).forEach((el) => {
       el.addEventListener('mouseenter', () => { cur.classList.add('grande'); rot.textContent = txt; });
       el.addEventListener('mouseleave', () => { cur.classList.remove('grande'); });
@@ -127,6 +127,7 @@
     });
 
     const previa = document.querySelector('.procs__previa'), pimg = previa?.querySelector('img');
+    if (previa) {
     let px = 0, py = 0, qx = 0, qy = 0, ativo = false;
     document.querySelectorAll('.proc').forEach((p) => {
       p.addEventListener('mouseenter', () => { pimg.src = p.dataset.img; previa.classList.add('on'); ativo = true; });
@@ -134,5 +135,6 @@
       p.addEventListener('mousemove', (e) => { qx = e.clientX + 170; qy = e.clientY; });
     });
     (function laco2() { if (ativo || previa.classList.contains('on')) { px += (qx - px) * .12; py += (qy - py) * .12; previa.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0)' + (previa.classList.contains('on') ? '' : ' scale(.85)'); } requestAnimationFrame(laco2); })();
+    }
   }
 })();
