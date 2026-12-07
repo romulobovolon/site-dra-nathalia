@@ -60,3 +60,19 @@ if (fixo) {
   addEventListener("scroll", atualizaFixo, { passive: true }); atualizaFixo();
   if (final) new IntersectionObserver(([e]) => { noFinal = e.isIntersecting; atualizaFixo(); }, { threshold: .2 }).observe(final);
 }
+
+/* fechamento: chips montam a mensagem do WhatsApp */
+(function(){
+  const chips=[...document.querySelectorAll('.chip')], ctaFinal=document.getElementById('cta-final');
+  if(!ctaFinal) return;
+  const base=ctaFinal.dataset.base;
+  ctaFinal.insertAdjacentHTML('afterbegin', WA_ICON);
+  const atual=()=>{
+    const s=chips.filter(c=>c.getAttribute('aria-pressed')==='true').map(c=>c.textContent.trim().toLowerCase());
+    const msg=s.length? base+' O que mais me incomoda: '+s.join(', ')+'.' : base;
+    ctaFinal.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg);
+    ctaFinal.target='_blank'; ctaFinal.rel='noopener';
+  };
+  chips.forEach(c=>c.addEventListener('click',()=>{c.setAttribute('aria-pressed',String(c.getAttribute('aria-pressed')!=='true'));atual();}));
+  atual();
+})();
