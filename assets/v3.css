@@ -295,7 +295,6 @@ html:not(.js) .palavras .p{color:inherit}
 .rodape__cols p:not(.rodape__rot){margin-top:8px;font-size:15.5px;line-height:1.75;color:rgba(246,243,239,.72)}
 .sublinha{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .4s var(--ease)}
 @media (hover:hover){.sublinha:hover{background-size:0 1px;background-position:100% 100%}}
-.rodape__marca{display:block;margin:60px 0 0;font-family:var(--display);font-size:24vw;line-height:.8;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(246,243,239,.22);white-space:nowrap;user-select:none}
 .rodape__base{position:relative;display:grid;gap:14px;margin-top:-2vw;padding-top:22px;border-top:1px solid rgba(246,243,239,.16);font-size:12.5px;line-height:1.6;color:rgba(246,243,239,.55)}
 .rodape__lema{font-family:var(--display);font-size:17px;color:var(--rose)}
 
@@ -463,4 +462,44 @@ html:not(.js) .palavras .p{color:inherit}
 @media (max-width:999px){
   .hero:not(.hero--pagina){justify-content:flex-end}
   .hero:not(.hero--pagina) .hero__conteudo{padding-bottom:88px}
+}
+
+/* ===== v3.2 · bloco da mentoria, rodapé sem marca gigante ===== */
+.mentoria{position:relative;overflow:hidden;padding:110px 0 120px;background:var(--vinho);color:var(--creme)}
+.mentoria__ff{position:absolute;right:-12vw;top:50%;width:min(78vw,900px);aspect-ratio:1;transform:translateY(-50%);background:var(--rose);opacity:.07;-webkit-mask:url(img/icone-ff.svg) center/contain no-repeat;mask:url(img/icone-ff.svg) center/contain no-repeat;pointer-events:none}
+.mentoria__grade{position:relative;display:grid;gap:56px}
+.mentoria__logo{display:block;width:150px;height:54px;margin-bottom:34px;background:var(--rose);-webkit-mask:url(img/logo-faceframe-por.svg) left center/contain no-repeat;mask:url(img/logo-faceframe-por.svg) left center/contain no-repeat}
+.mentoria .tag{color:var(--rose-claro)}
+.mentoria .titulo em{color:var(--rose-claro)}
+.mentoria .sub{color:rgba(246,243,239,.66)}
+.mentoria__fatos{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:36px 0 40px;list-style:none;padding:0;border-top:1px solid rgba(246,243,239,.16)}
+.mentoria__fatos li{padding:18px 0;border-bottom:1px solid rgba(246,243,239,.16)}
+.mentoria__fatos li:nth-child(odd){padding-right:16px;border-right:1px solid rgba(246,243,239,.16)}
+.mentoria__fatos li:nth-child(even){padding-left:20px}
+.mentoria__fatos b{display:block;font-family:var(--display);font-weight:400;font-size:30px;line-height:1.1;color:var(--creme)}
+.mentoria__fatos span{font-size:14px;color:rgba(246,243,239,.6)}
+.mentoria__fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mf{margin:0;overflow:hidden;background:var(--escuro)}
+.mf img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.mf--a{grid-column:1/-1;aspect-ratio:16/10}
+.mf--a img{object-position:50% 40%}
+.mf--b,.mf--c{aspect-ratio:4/3}
+@media (hover:hover){.mf:hover img{transform:scale(1.04)}}
+@media (min-width:1000px){
+  .mentoria{padding:150px 0 160px}
+  .mentoria__grade{grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
+  .mentoria__fatos{grid-template-columns:repeat(4,1fr)}
+  .mentoria__fatos li:nth-child(n){padding:18px 14px;border-right:1px solid rgba(246,243,239,.16)}
+  .mentoria__fatos li:first-child{padding-left:0}
+  .mentoria__fatos li:last-child{border-right:0}
+  .mentoria__fotos{gap:14px}
+}
+.rodape__base{margin-top:56px}
+.galeria-m{background:var(--creme)}
+.galeria-m__grade{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:44px}
+.galeria-m__grade .mf{aspect-ratio:4/3}
+.galeria-m__grade .mf--a{grid-column:1/-1;aspect-ratio:16/9}
+@media (min-width:1000px){
+  .galeria-m__grade{grid-template-columns:repeat(4,1fr);gap:14px}
+  .galeria-m__grade .mf--a{grid-column:1/3;grid-row:1/3;aspect-ratio:auto}
 }
