@@ -14,6 +14,7 @@
     a.target = '_blank'; a.rel = 'noopener';
   });
   document.querySelector('.fixo')?.insertAdjacentHTML('afterbegin', WA_ICON);
+  document.querySelectorAll('.btn[data-wa] > span, #cta-final > span').forEach((s) => s.insertAdjacentHTML('afterbegin', WA_ICON));
 
   /* ---------- abertura ---------- */
   const intro = document.querySelector('.intro');
@@ -111,7 +112,7 @@
     addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; cur.classList.add('on'); }, { passive: true });
     document.addEventListener('mouseleave', () => cur.classList.remove('on'));
     (function laco() { cx += (tx - cx) * .2; cy += (ty - cy) * .2; cur.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)'; requestAnimationFrame(laco); })();
-    const rotulos = [['.carrossel .caso', 'Arraste'], ['.video', 'Assistir'], ['.proc', 'Falar']];
+    const rotulos = [['.carrossel .caso', 'Arraste'], ['.video', 'Assistir']];
     rotulos.forEach(([sel, txt]) => document.querySelectorAll(sel).forEach((el) => {
       el.addEventListener('mouseenter', () => { cur.classList.add('grande'); rot.textContent = txt; });
       el.addEventListener('mouseleave', () => { cur.classList.remove('grande'); });
