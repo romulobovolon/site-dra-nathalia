@@ -5,7 +5,7 @@
     ['Me olho no espelho e pareço cansada.', 'A impressão de cansaço raramente vem de um ponto só. Na consulta, a Dra. analisa o rosto inteiro, com fotos de frente e de perfil, para entender de onde ela vem. Só depois disso existe plano.'],
     ['Sinto que o tempo passou no meu rosto.', 'O tempo muda o rosto em camadas, não num ponto só. Por isso o Face Frame começa pelo que sustenta e só depois vai para o detalhe, em etapas, no ritmo que o seu rosto pede.'],
     ['Meu rosto perdeu o contorno.', 'Contorno é estrutura. A Dra. olha proporção, perfil e equilíbrio do rosto inteiro antes de indicar qualquer coisa, para que você continue se reconhecendo no espelho.'],
-    ['Quero mudar, mas tenho medo de ficar artificial.', 'Esse é o medo mais comum, e é legítimo. O aspecto artificial vem de excesso e de indicação errada. No Face Frame, nem tudo o que dá para fazer precisa ser feito, e você decide tudo com calma.'],
+    ['Quero mudar, mas tenho medo de ficar artificial.', 'Esse é o medo mais comum, e é legítimo. O aspecto artificial vem de excesso e de indicação errada. No Face Frame, o plano é só o que o seu rosto precisa, e você decide tudo com calma.'],
     ['Não sei explicar. Só não me reconheço.', 'Você não precisa chegar sabendo o que quer. A primeira consulta existe para isso: você conta o que sente, a Dra. escuta e mostra o que vê. O plano vem depois.']
   ];
   let escolhida = null;
@@ -36,6 +36,7 @@
   // linha do método
   const passos = document.getElementById('passos'), linha = document.getElementById('passos-linha');
   function linhaMetodo() {
+    if (!passos || !passos.offsetParent) return;
     const r = passos.getBoundingClientRect();
     const p = Math.min(1, Math.max(0, (innerHeight * .6 - r.top) / r.height));
     linha.style.height = (p * 100) + '%';
@@ -73,4 +74,49 @@
     v.src = b.dataset.video; v.controls = true; v.playsInline = true; v.autoplay = true;
     b.parentElement.replaceChildren(v);
   }));
+
+  // vitrine: vários casos, antes → a linha passa → depois → próximo
+  const vit = [...document.querySelectorAll('#vitrine .vit')], fase = document.getElementById('vitrine-fase');
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (vit.length) {
+    let k = 0;
+    const ciclo = () => {
+      const v = vit[k];
+      vit.forEach(x => { if (x !== v) x.classList.remove('on'); });
+      v.classList.remove('depois'); v.classList.add('on'); fase.textContent = 'Antes';
+      setTimeout(() => { v.classList.add('depois'); setTimeout(() => { fase.textContent = 'Depois'; }, 700); }, calmo ? 2500 : 1900);
+      setTimeout(() => { k = (k + 1) % vit.length; ciclo(); }, calmo ? 6500 : 5600);
+    };
+    setTimeout(ciclo, 1300);
+  }
+
+  // abas do próprio site: Para você / Para profissionais
+  const PRO = ['profissionais', 'programa', 'para-quem', 'quem-ensina', 'duvidas-pro'];
+  const pilula = document.querySelector('.abas__pilula');
+  const moverPilula = () => { const a = document.querySelector('.abas a[aria-selected="true"]'); if (a && pilula) { pilula.style.left = a.offsetLeft + 'px'; pilula.style.width = a.offsetWidth + 'px'; } };
+  function abrir(aba, alvo, suave) {
+    document.body.dataset.aba = aba;
+    document.querySelectorAll('main.aba').forEach(m => { m.hidden = m.dataset.aba !== aba; });
+    document.querySelectorAll('[data-de]').forEach(el => { el.hidden = el.dataset.de !== aba; });
+    document.querySelectorAll('.abas a').forEach(a => a.setAttribute('aria-selected', a.dataset.ir === aba ? 'true' : 'false'));
+    moverPilula(); medir();
+    document.querySelectorAll('main:not([hidden]) .rev:not(.on), main:not([hidden]) [data-moldura]:not(.ativa)').forEach(el => io.observe(el));
+    const el = alvo && document.getElementById(alvo);
+    if (el && !['inicio', 'profissionais'].includes(alvo)) requestAnimationFrame(() => el.scrollIntoView({ behavior: suave ? 'smooth' : 'auto' }));
+    else scrollTo({ top: 0, behavior: 'auto' });
+    rolar();
+  }
+  document.querySelectorAll('[data-ir]').forEach(a => a.addEventListener('click', e => {
+    const alvo = (a.getAttribute('href') || '').replace('#', '');
+    const aba = a.dataset.ir;
+    if (aba === document.body.dataset.aba && !['inicio', 'profissionais'].includes(alvo)) return;
+    e.preventDefault();
+    history.pushState(null, '', '#' + (alvo || (aba === 'profissionais' ? 'profissionais' : 'inicio')));
+    abrir(aba, alvo, aba === document.body.dataset.aba);
+  }));
+  const peloHash = () => { const h = location.hash.slice(1); const aba = PRO.includes(h) ? 'profissionais' : 'pacientes'; if (aba !== document.body.dataset.aba || h) abrir(aba, h, false); };
+  addEventListener('popstate', peloHash);
+  if (location.hash) peloHash();
+  requestAnimationFrame(moverPilula); addEventListener('resize', moverPilula);
+  if (document.fonts) document.fonts.ready.then(moverPilula);
 })();

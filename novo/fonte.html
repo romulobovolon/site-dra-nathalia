@@ -10,44 +10,77 @@
 <link rel="preload" href="../assets/fonts/BeigeCulture-Regular.otf" as="font" type="font/otf" crossorigin>
 <link rel="stylesheet" href="novo.css">
 </head>
-<body>
+<body data-aba="pacientes">
 
 <header class="topo" id="topo">
-  <a class="topo__logo" href="#inicio" aria-label="Dra. Nathalia Bovolon"><img src="../assets/img/logo-nathalia.svg" alt="Nathalia Bovolon"></a>
-  <nav>
-    <a href="#galeria">Casos</a>
-    <a href="#metodo">Método</a>
-    <a href="#dra">A Dra.</a>
-    <a href="#duvidas">Dúvidas</a>
-    <a class="prof" href="../mentoria.html">Para profissionais</a>
-    <a class="btn" data-wa href="#">Marcar consulta</a>
-  </nav>
+  <div class="topo__vidro vidro">
+    <a class="topo__logo" href="#inicio" data-ir="pacientes" aria-label="Dra. Nathalia Bovolon, início"><img src="../assets/img/logo-nathalia.svg" alt="Nathalia Bovolon"></a>
+    <div class="abas" role="tablist" aria-label="Escolha o seu caminho">
+      <i class="abas__pilula" aria-hidden="true"></i>
+      <a role="tab" href="#inicio" data-ir="pacientes" aria-selected="true">Para você</a>
+      <a role="tab" href="#profissionais" data-ir="profissionais" aria-selected="false">Para profissionais</a>
+    </div>
+    <nav class="topo__nav" data-de="pacientes">
+      <a href="#dra">A Dra.</a>
+      <a href="#metodo">Método</a>
+      <a href="#galeria">Casos</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <nav class="topo__nav" data-de="profissionais" hidden>
+      <a href="#programa">Programa</a>
+      <a href="#para-quem">Para quem</a>
+      <a href="#quem-ensina">Quem ensina</a>
+      <a href="#duvidas-pro">Dúvidas</a>
+    </nav>
+    <a class="btn btn--topo" data-wa href="#" data-de="pacientes">Marcar consulta</a>
+    <a class="btn btn--topo" data-wa="{{MSG_PRO}}" href="#" data-de="profissionais" hidden>Fazer aplicação</a>
+  </div>
 </header>
 
-<main id="inicio">
+<!-- =========================== PARA VOCÊ =========================== -->
+<main class="aba" id="inicio" data-aba="pacientes">
 
 <!-- 1. ENTRADA -->
 <section class="entrada">
   <div class="entrada__traco" aria-hidden="true">{{TRACO}}</div>
   <div class="entrada__txt">
     <p class="entrada__cro surge" style="animation-delay:.3s">Dra. Nathalia Bovolon · Cirurgiã-dentista · <span class="nw">CRO-MT 8903</span></p>
-    <h1 class="surge" style="animation-delay:.5s">Cada rosto<br>é uma <em>arte única.</em></h1>
-    <p class="sub surge" style="animation-delay:.8s">Antes de qualquer decisão, a Dra. Nathalia olha para o seu rosto inteiro. Daí sai um plano feito para você, no seu ritmo, para continuar com cara de você.</p>
+    <h1 class="surge" style="animation-delay:.5s">Cada rosto<br><span class="nw">é uma <em>arte única.</em></span></h1>
+    <p class="sub entrada__sub surge" style="animation-delay:.8s"><span>O rosto inteiro antes de qualquer detalhe.</span> <span>Realce com sutileza, identidade preservada.</span></p>
     <div class="entrada__acoes surge" style="animation-delay:1s">
-      <a class="btn" data-wa href="#">{{ZAP}} Marcar minha primeira consulta</a>
+      <a class="btn" data-wa href="#"><span class="btn__ico">{{ZAP}}</span>Marcar minha primeira consulta</a>
       <a class="link" href="#galeria">Ver os casos</a>
     </div>
   </div>
-  <figure class="moldura" data-moldura>
+  <figure class="moldura vitrine" data-moldura aria-label="Casos reais de pacientes da Dra. Nathalia, antes e depois">
     <svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg>
-    <div class="moldura__midia">
-      <video src="../assets/video/hero-ba.mp4" poster="../assets/video/hero-ba.jpg" autoplay muted loop playsinline aria-label="Caso real de paciente da Dra. Nathalia"></video>
+    <div class="moldura__midia vitrine__palco" id="vitrine">{{VITRINE}}
+      <span class="chip vidro vitrine__fase" id="vitrine-fase">Antes</span>
+      <span class="chip vidro vitrine__cro">Dra. Nathalia Bovolon · <span class="nw">CRO-MT 8903</span></span>
     </div>
-    <figcaption class="etiqueta"><span><b>Nº 01</b> · Caso real</span><span><span class="nw">CRO-MT 8903</span></span></figcaption>
   </figure>
 </section>
 
-<!-- 2. O QUE TE TROUXE -->
+<!-- 2. CARTA DA DRA. -->
+<section class="carta" id="dra">
+  <div class="wrap carta__grid">
+    <figure class="moldura rev" data-moldura>
+      <svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg>
+      <div class="moldura__midia"><img src="../assets/site/dra-hero.jpg" alt="Dra. Nathalia Bovolon na NB Clinic" loading="lazy"></div>
+    </figure>
+    <div class="carta__txt">
+      <p class="tag rev">Quem cuida de você</p>
+      <h2 class="rev">Oi, eu sou <em>a Nathalia.</em></h2>
+      <p class="rev">Sou cirurgiã-dentista, formada em 2019, e trabalho com harmonização orofacial desde 2021. Em 2024 abri a NB Clinic, aqui em Cuiabá.</p>
+      <p class="rev">Criei o Face Frame porque não acredito em padrão de rosto. Cada pessoa que senta na minha frente tem uma história, uma queixa e um ritmo. O meu trabalho é enxergar isso antes de qualquer decisão.</p>
+      <p class="rev">Se você chegou até aqui, a gente pode começar com uma conversa.</p>
+      <p class="assinatura rev">Nathalia</p>
+      <p class="carta__cro rev">Dra. Nathalia Bovolon · Cirurgiã-dentista · <span class="nw">CRO-MT 8903</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. O QUE TE TROUXE -->
 <section class="claro queixa" id="queixa">
   <div class="wrap">
     <p class="tag rev">Por onde começar</p>
@@ -63,24 +96,9 @@
     <div class="resposta" id="resposta" hidden aria-live="polite">
       <p class="resposta__t">Como a Dra. olha para isso</p>
       <p id="resposta-txt"></p>
-      <a class="btn btn--escuro" data-wa href="#">{{ZAP}} Conversar sobre isso</a>
+      <a class="btn btn--escuro" data-wa href="#"><span class="btn__ico">{{ZAP}}</span>Conversar sobre isso</a>
     </div>
   </div>
-</section>
-
-<!-- 3. GALERIA -->
-<section class="galeria" id="galeria">
-  <div class="wrap galeria__topo">
-    <div>
-      <p class="tag rev">A galeria</p>
-      <h2 class="rev">Casos reais. <em>Cada um com o seu plano.</em></h2>
-      <p class="sub rev">Todos atendidos pela própria Dra. Nathalia. Toque em um caso para ver de perto.</p>
-    </div>
-    <div class="galeria__setas"><button type="button" data-seta="-1" aria-label="Caso anterior">←</button><button type="button" data-seta="1" aria-label="Próximo caso">→</button></div>
-  </div>
-  <div class="trilho" id="trilho">{{OBRAS}}</div>
-  <p class="contador" id="contador">01 / {{TOTAL}}</p>
-  <p class="aviso">Antes e depois. Os resultados variam de pessoa para pessoa.</p>
 </section>
 
 <!-- 4. MÉTODO -->
@@ -100,25 +118,20 @@
     </div>
   </div>
 </section>
-<div class="frase-grande"><p class="rev">Nem tudo o que dá para fazer <em>precisa ser&nbsp;feito.</em></p></div>
 
-<!-- 5. CARTA DA DRA. -->
-<section class="carta" id="dra">
-  <div class="wrap carta__grid">
-    <figure class="moldura rev" data-moldura>
-      <svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg>
-      <div class="moldura__midia"><img src="../assets/site/dra-hero.jpg" alt="Dra. Nathalia Bovolon na NB Clinic" loading="lazy"></div>
-    </figure>
-    <div class="carta__txt">
-      <p class="tag rev">Uma carta da Dra.</p>
-      <h2 class="rev">Oi, eu sou <em>a Nathalia.</em></h2>
-      <p class="rev">Sou cirurgiã-dentista, formada em 2019, e trabalho com harmonização orofacial desde 2021. Em 2024 abri a NB Clinic, aqui em Cuiabá.</p>
-      <p class="rev">Criei o Face Frame porque não acredito em padrão de rosto. Cada pessoa que senta na minha frente tem uma história, uma queixa e um ritmo. O meu trabalho é enxergar isso antes de qualquer decisão.</p>
-      <p class="rev">Se você chegou até aqui, a gente pode começar com uma conversa.</p>
-      <p class="assinatura rev">Nathalia</p>
-      <p class="carta__cro rev">Dra. Nathalia Bovolon · Cirurgiã-dentista · <span class="nw">CRO-MT 8903</span></p>
+<!-- 5. GALERIA -->
+<section class="galeria" id="galeria">
+  <div class="wrap galeria__topo">
+    <div>
+      <p class="tag rev">A galeria</p>
+      <h2 class="rev">Casos reais. <em>Cada um com o seu plano.</em></h2>
+      <p class="sub rev">Todos atendidos pela própria Dra. Nathalia. Toque em um caso para ver de perto.</p>
     </div>
+    <div class="galeria__setas"><button class="vidro" type="button" data-seta="-1" aria-label="Caso anterior">←</button><button class="vidro" type="button" data-seta="1" aria-label="Próximo caso">→</button></div>
   </div>
+  <div class="trilho" id="trilho">{{OBRAS}}</div>
+  <p class="contador" id="contador">01 / {{TOTAL}}</p>
+  <p class="aviso">Antes e depois. Os resultados variam de pessoa para pessoa.</p>
 </section>
 
 <!-- 6. VÍDEOS -->
@@ -127,10 +140,10 @@
     <p class="tag rev">Ouça a Dra.</p>
     <h2 class="rev">Como ela enxerga <em>um rosto.</em></h2>
     <div class="videos__lista">
-      <article class="video rev"><figure class="moldura" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><img src="../assets/video/reel-natural.jpg" alt="" loading="lazy"><button type="button" data-video="../assets/video/reel-natural.mp4" aria-label="Assistir"><span>▶</span></button></div></figure><small>43 s</small><h3>O resultado natural não acontece por sorte</h3></article>
-      <article class="video rev"><figure class="moldura" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><img src="../assets/video/reel-detalhe.jpg" alt="" loading="lazy"><button type="button" data-video="../assets/video/reel-detalhe.mp4" aria-label="Assistir"><span>▶</span></button></div></figure><small>1 min</small><h3>Melhorar um detalhe não basta</h3></article>
-      <article class="video rev"><figure class="moldura" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><img src="../assets/video/reel-envelhecer.jpg" alt="" loading="lazy"><button type="button" data-video="../assets/video/reel-envelhecer.mp4" aria-label="Assistir"><span>▶</span></button></div></figure><small>50 s</small><h3>Envelhecer com a sua melhor versão</h3></article>
-      <article class="video rev"><figure class="moldura" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><img src="../assets/video/reel-tempo.jpg" alt="" loading="lazy"><button type="button" data-video="../assets/video/reel-tempo.mp4" aria-label="Assistir"><span>▶</span></button></div></figure><small>33 s</small><h3>O que mais muda com o tempo</h3></article>
+      <article class="video rev"><figure class="moldura" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><img src="../assets/video/reel-natural.jpg" alt="" loading="lazy"><button type="button" data-video="../assets/video/reel-natural.mp4" aria-label="Assistir"><span class="vidro">▶</span></button></div></figure><small>43 s</small><h3>O resultado natural não acontece por sorte</h3></article>
+      <article class="video rev"><figure class="moldura" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><img src="../assets/video/reel-detalhe.jpg" alt="" loading="lazy"><button type="button" data-video="../assets/video/reel-detalhe.mp4" aria-label="Assistir"><span class="vidro">▶</span></button></div></figure><small>1 min</small><h3>Melhorar um detalhe não basta</h3></article>
+      <article class="video rev"><figure class="moldura" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><img src="../assets/video/reel-envelhecer.jpg" alt="" loading="lazy"><button type="button" data-video="../assets/video/reel-envelhecer.mp4" aria-label="Assistir"><span class="vidro">▶</span></button></div></figure><small>50 s</small><h3>Envelhecer com a sua melhor versão</h3></article>
+      <article class="video rev"><figure class="moldura" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><img src="../assets/video/reel-tempo.jpg" alt="" loading="lazy"><button type="button" data-video="../assets/video/reel-tempo.mp4" aria-label="Assistir"><span class="vidro">▶</span></button></div></figure><small>33 s</small><h3>O que mais muda com o tempo</h3></article>
     </div>
   </div>
 </section>
@@ -154,7 +167,7 @@
       <p class="tag">Quem vem de fora</p>
       <h3>Mora em outra cidade?</h3>
       <p>Muitas pacientes da Dra. vêm de outras cidades e estados. A equipe organiza a consulta e as etapas em torno do tempo que você tem em Cuiabá.</p>
-      <a class="btn" data-wa="Olá! Vim pelo site da Dra. Nathalia. Moro em outra cidade e quero organizar a minha primeira consulta." href="#">{{ZAP}} Organizar minha vinda</a>
+      <a class="btn" data-wa="Olá! Vim pelo site da Dra. Nathalia. Moro em outra cidade e quero organizar a minha primeira consulta." href="#"><span class="btn__ico">{{ZAP}}</span>Organizar minha vinda</a>
     </div>
     <div class="rev">
       <p class="tag">Onde estamos</p>
@@ -165,7 +178,7 @@
   </div>
 </section>
 
-<!-- 9. MENTORIA -->
+<!-- 9. CHAMADA PARA A MENTORIA -->
 <section class="mentoria" id="mentoria">
   <div class="mentoria__grid">
     <div class="mentoria__foto" role="img" aria-label="Dra. Nathalia ensinando na mentoria"></div>
@@ -174,17 +187,154 @@
       <h2 class="rev">Mentoria <em>Face Frame.</em></h2>
       <p class="sub rev">Para profissionais da harmonização facial que querem aprender o planejamento da Dra. Nathalia: como avaliar, definir prioridades e montar o plano do rosto inteiro.</p>
       <div class="mentoria__info rev"><span><b>2 dias</b>20 horas</span><span><b>1 e 2 de abril</b>Próxima turma · 2027</span></div>
-      <div class="rev"><a class="btn" href="../mentoria.html">Conhecer a mentoria</a></div>
+      <div class="rev"><a class="btn btn--vidro vidro" href="#profissionais" data-ir="profissionais">Conhecer a mentoria <span aria-hidden="true">→</span></a></div>
     </div>
   </div>
 </section>
 
 <!-- 10. FINAL -->
 <section class="final">
+  <div class="marca-ff" aria-hidden="true">{{FF}}</div>
   <p class="tag rev">Sua primeira consulta</p>
   <h2 class="rev">O primeiro passo <em>é uma conversa.</em></h2>
   <p class="sub rev">Chame a nossa equipe no WhatsApp. Ela tira as suas dúvidas e encontra o melhor horário para a sua primeira consulta com a Dra. Nathalia.</p>
-  <a class="btn rev" data-wa href="#">{{ZAP}} Marcar minha primeira consulta</a>
+  <a class="btn rev" data-wa href="#"><span class="btn__ico">{{ZAP}}</span>Marcar minha primeira consulta</a>
+</section>
+</main>
+
+<!-- =========================== PARA PROFISSIONAIS =========================== -->
+<main class="aba" id="profissionais" data-aba="profissionais" hidden>
+
+<section class="pro-topo">
+  <div class="marca-ff" aria-hidden="true">{{FF}}</div>
+  <div class="wrap pro-topo__grid">
+    <div>
+      <p class="entrada__cro">Para profissionais · Curso presencial</p>
+      <h1>Mentoria<br><em>Face Frame.</em></h1>
+      <p class="sub">Para profissionais da harmonização facial que já trabalham com injetáveis e querem mais segurança no planejamento. Em 2 dias, o raciocínio por trás do rosto inteiro: diagnóstico, planejamento e técnica.</p>
+      <div class="fatos"><div><b>2 dias</b><small>presenciais</small></div><div><b>20 h</b><small>de aula</small></div><div><b>Grupo</b><small>ou individual</small></div><div><b>1 e 2 de abril</b><small>próxima turma · 2027</small></div></div>
+      <div class="entrada__acoes">
+        <a class="btn" data-wa="{{MSG_PRO}}" href="#"><span class="btn__ico">{{ZAP}}</span>Fazer minha aplicação</a>
+        <a class="link" href="#programa">Ver o programa</a>
+      </div>
+    </div>
+    <figure class="moldura" data-moldura>
+      <svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg>
+      <div class="moldura__midia"><img src="../assets/site/mentoria-certificado.jpg" alt="A Dra. Nathalia com uma aluna e o certificado da mentoria" loading="lazy"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="claro pro-porque">
+  <div class="wrap">
+    <p class="tag rev">Por que essa mentoria existe</p>
+    <p class="pro-porque__grande rev">A maioria das profissionais aprende técnica solta. Poucas aprendem estrutura. A insegurança não vem de falta de esforço: <em>vem da falta de direção.</em></p>
+    <blockquote class="citacao rev">“Eu acompanho cada aluna de perto. Corrijo. Oriento. Quero ter certeza de que você sai daqui entendendo o porquê de cada decisão.”<small>Dra. Nathalia Bovolon</small></blockquote>
+  </div>
+</section>
+
+<section class="claro metodo pro-dias" id="programa">
+  <div class="wrap metodo__grid">
+    <div class="metodo__fixo">
+      <p class="tag rev">Como são os 2 dias</p>
+      <h2 class="rev">Entender o porquê. <em>Depois, executar.</em></h2>
+    </div>
+    <div class="passos">
+      <div class="passos__linha"><i style="height:100%"></i></div>
+      <div class="passo rev"><span>Dia 1</span><h3>Teoria</h3><p>Anatomia, diagnóstico estrutural, planejamento do rosto inteiro e escolha de materiais.</p></div>
+      <div class="passo rev"><span>Dia 2</span><h3>Planejamento</h3><p>Casos discutidos passo a passo, do diagnóstico ao plano, com a Dra. corrigindo o seu raciocínio.</p></div>
+      <div class="passo rev"><span>Ao final</span><h3>Você sai com método</h3><p>Certificado, material didático e o raciocínio do Face Frame para aplicar nas suas pacientes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pro-aprende">
+  <div class="wrap">
+    <p class="tag rev">O que você vai aprender</p>
+    <h2 class="rev">Planejar o rosto inteiro, <em>sem receita de bolo.</em></h2>
+    <ol class="aprende">
+      <li class="rev"><span>01</span><b>Planejar a face completa</b>Respeitando a individualidade de cada paciente.</li>
+      <li class="rev"><span>02</span><b>Diagnóstico estrutural</b>Ler o rosto como conjunto antes de pensar em produto.</li>
+      <li class="rev"><span>03</span><b>Escolha de materiais</b>Para cada caso, com critério.</li>
+      <li class="rev"><span>04</span><b>Anatomia com segurança</b>Saber onde, quanto e por quê.</li>
+      <li class="rev"><span>05</span><b>Discussão de casos</b>Planejamento revisado individualmente pela Dra.</li>
+      <li class="rev"><span>06</span><b>Intercorrências</b>Como prevenir e como agir.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="pro-dentro">
+  <div class="wrap">
+    <p class="tag rev">Por dentro da mentoria</p>
+    <h2 class="rev">Dois dias <em>na NB Clinic.</em></h2>
+    <div class="mosaico rev">
+      <figure class="m1"><img src="../assets/site/mentoria-ensinando.jpg" alt="A Dra. Nathalia explicando o planejamento a uma aluna" loading="lazy"></figure>
+      <figure class="m2"><img src="../assets/site/mentoria-sala.jpg" alt="Aula na sala da NB Clinic" loading="lazy"></figure>
+      <figure class="m3"><img src="../assets/site/mentoria-apostila.jpg" alt="Material didático do Face Frame" loading="lazy"></figure>
+      <figure class="m4"><img src="../assets/site/mentoria-brinde.jpg" alt="Alunas comemorando o fim da mentoria" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="claro pro-quem" id="para-quem">
+  <div class="wrap">
+    <p class="tag rev">Para quem é</p>
+    <h2 class="rev">Não é para quem <em>está começando.</em></h2>
+    <div class="paraquem">
+      <div class="rev"><h3>É para você se</h3><ul>
+        <li>Já trabalha com injetáveis</li>
+        <li>Injeta bem, mas ainda tem dúvida com a paciente na cadeira</li>
+        <li>Quer planejar o rosto inteiro com método, não por região</li>
+        <li>Quer acompanhamento próximo, com correção individual</li>
+      </ul></div>
+      <div class="rev paraquem__nao"><h3>Não é para você se</h3><ul>
+        <li>Nunca aplicou injetáveis</li>
+        <li>Procura um curso grande, só de teoria</li>
+        <li>Quer protocolo pronto para repetir em todo rosto</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="carta pro-ensina" id="quem-ensina">
+  <div class="wrap carta__grid">
+    <figure class="moldura rev" data-moldura>
+      <svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg>
+      <div class="moldura__midia"><img src="../assets/site/dra-consulta.jpg" alt="Dra. Nathalia em consulta" loading="lazy"></div>
+    </figure>
+    <div class="carta__txt">
+      <p class="tag rev">Quem ensina</p>
+      <h2 class="rev">Dra. Nathalia <em>Bovolon.</em></h2>
+      <p class="rev">Cirurgiã-dentista, <span class="nw">CRO-MT 8903</span>. Atua em harmonização orofacial desde 2021 e tem clínica própria em Cuiabá desde 2024.</p>
+      <p class="rev">Ensina o mesmo método que aplica todos os dias nas pacientes da NB Clinic.</p>
+      <p class="rev"><a class="link" href="#galeria" data-ir="pacientes">Ver os casos das pacientes dela</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="claro duvidas" id="duvidas-pro">
+  <div class="wrap duvidas__grid">
+    <div>
+      <p class="tag rev">Dúvidas</p>
+      <h2 class="rev">Antes de <em>se inscrever.</em></h2>
+    </div>
+    <div>
+      <details class="rev"><summary>Como é a parte prática?</summary><p>O formato da parte prática é explicado pela equipe na sua aplicação, conforme a opção em grupo ou individual.</p></details>
+      <details class="rev"><summary>O que é abordado?</summary><p>Os principais recursos injetáveis da harmonização, sempre dentro do raciocínio de planejamento do rosto inteiro do método Face Frame. O conteúdo completo vem na aplicação.</p></details>
+      <details class="rev"><summary>Recebo certificado?</summary><p>Sim. Inclui matrícula, aulas, material didático e certificado.</p></details>
+      <details class="rev"><summary>Posso fazer individual?</summary><p>Sim. A mentoria pode ser feita em grupo ou individual. A equipe explica as duas opções na sua aplicação.</p></details>
+      <details class="rev"><summary>Onde acontece?</summary><p>Na NB Clinic, no Santa Rosa Tower, em Cuiabá-MT. Despesas de viagem e hospedagem ficam por conta da aluna.</p></details>
+      <details class="rev"><summary>Como me inscrevo?</summary><p>Pelo WhatsApp: você faz sua aplicação e a equipe confirma o perfil, o formato (em grupo ou individual), as datas e o investimento.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="marca-ff" aria-hidden="true">{{FF}}</div>
+  <p class="tag rev">Próxima turma · 1 e 2 de abril de 2027</p>
+  <h2 class="rev">Planeje com <em>método.</em></h2>
+  <p class="sub rev">Faça sua aplicação. A equipe confirma o seu perfil, o formato e as datas.</p>
+  <a class="btn rev" data-wa="{{MSG_PRO}}" href="#"><span class="btn__ico">{{ZAP}}</span>Fazer minha aplicação</a>
 </section>
 </main>
 
@@ -192,17 +342,22 @@
   <div>
     <img src="../assets/img/logo-faceframe-por.svg" alt="Face Frame por Nathalia Bovolon">
     <p>Dra. Nathalia Bovolon · Cirurgiã-dentista · <span class="nw">CRO-MT 8903</span></p>
-    <p>NB Clinic · Cuiabá · MT</p>
+    <p>NB Clinic · Santa Rosa Tower, sala 904 · Cuiabá · MT</p>
   </div>
-  <div>
-    <p><a href="https://www.instagram.com/dra.nathaliabovolon/" target="_blank" rel="noopener">Instagram</a></p>
-    <p style="margin-top:8px"><a href="../mentoria.html">Mentoria para profissionais</a></p>
+  <div class="rodape__links">
+    <a href="https://www.instagram.com/dra.nathaliabovolon/" target="_blank" rel="noopener">Instagram</a>
+    <a href="#inicio" data-ir="pacientes" data-de="profissionais" hidden>Para você</a>
+    <a href="#profissionais" data-ir="profissionais" data-de="pacientes">Mentoria para profissionais</a>
   </div>
+  <p class="rodape__nota">Imagens de pacientes publicadas com autorização por escrito, conforme as normas do Conselho Federal de Odontologia. Resultados variam de pessoa para pessoa. Este site não substitui a avaliação presencial.</p>
 </footer>
 
-<div class="barra" id="barra"><a class="btn" data-wa href="#">{{ZAP}} Marcar minha primeira consulta</a></div>
+<div class="barra" id="barra">
+  <a class="btn" data-wa href="#" data-de="pacientes"><span class="btn__ico">{{ZAP}}</span>Marcar minha primeira consulta</a>
+  <a class="btn" data-wa="{{MSG_PRO}}" href="#" data-de="profissionais" hidden><span class="btn__ico">{{ZAP}}</span>Fazer minha aplicação</a>
+</div>
 
-<dialog id="ver"><button type="button" aria-label="Fechar" data-fechar>×</button><img alt=""><p class="etiqueta"><span></span><span>Dra. Nathalia Bovolon · <span class="nw">CRO-MT 8903</span></span></p></dialog>
+<dialog id="ver"><button type="button" class="vidro" aria-label="Fechar" data-fechar>×</button><img alt=""><p class="etiqueta"><span></span><span>Dra. Nathalia Bovolon · <span class="nw">CRO-MT 8903</span></span></p></dialog>
 
 <script src="novo.js"></script>
 </body>
