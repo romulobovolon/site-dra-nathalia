@@ -17,7 +17,7 @@
     <a class="topo__logo" href="#inicio" data-ir="pacientes" aria-label="Dra. Nathalia Bovolon, início"><img src="../assets/img/logo-nathalia.svg" alt="Nathalia Bovolon"></a>
     <div class="abas" role="tablist" aria-label="Escolha o seu caminho">
       <i class="abas__pilula" aria-hidden="true"></i>
-      <a role="tab" href="#inicio" data-ir="pacientes" aria-selected="true">Para você</a>
+      <a role="tab" href="#inicio" data-ir="pacientes" aria-selected="true">Para pacientes</a>
       <a role="tab" href="#profissionais" data-ir="profissionais" aria-selected="false">Para profissionais</a>
     </div>
     <nav class="topo__nav" data-de="pacientes">
@@ -33,8 +33,8 @@
       <a href="#quem-ensina">Quem ensina</a>
       <a href="#duvidas-pro">Dúvidas</a>
     </nav>
-    <a class="btn btn--topo" data-wa href="#" data-de="pacientes">Marcar consulta</a>
-    <a class="btn btn--topo" data-wa="{{MSG_PRO}}" href="#" data-de="profissionais" hidden>Fazer aplicação</a>
+    <a class="btn btn--topo" data-wa href="#" data-de="pacientes"><span class="btn__ico">{{ZAP}}</span>Marcar consulta</a>
+    <a class="btn btn--topo" data-wa="{{MSG_PRO}}" href="#" data-de="profissionais" hidden><span class="btn__ico">{{ZAP}}</span>Fazer aplicação</a>
   </div>
 </header>
 
@@ -135,18 +135,19 @@
   </div>
   <div class="progresso" aria-hidden="true"><i id="progresso"></i></div>
   <p class="aviso">Antes e depois. Os resultados variam de pessoa para pessoa.</p>
+  <div class="galeria__mais rev"><a class="btn" href="casos.html"><span class="btn__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Ver mais casos</a></div>
 </section>
 
 <!-- 6. VÍDEOS -->
 <section class="videos">
   <div class="wrap">
     <p class="tag rev">Ouça a Dra.</p>
-    <h2 class="rev">Como ela enxerga <em>um rosto.</em></h2>
+    <h2 class="rev">O olhar da Dra., <em>nas palavras dela.</em></h2>
     <div class="videos__lista">
-      <article class="video rev"><figure class="moldura" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><img src="../assets/video/reel-natural.jpg" alt="" loading="lazy"><button type="button" data-video="../assets/video/reel-natural.mp4" aria-label="Assistir"><span class="vidro">▶</span></button></div></figure><small>43 s</small><h3>O resultado natural não acontece por sorte</h3></article>
-      <article class="video rev"><figure class="moldura" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><img src="../assets/video/reel-detalhe.jpg" alt="" loading="lazy"><button type="button" data-video="../assets/video/reel-detalhe.mp4" aria-label="Assistir"><span class="vidro">▶</span></button></div></figure><small>1 min</small><h3>Melhorar um detalhe não basta</h3></article>
-      <article class="video rev"><figure class="moldura" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><img src="../assets/video/reel-envelhecer.jpg" alt="" loading="lazy"><button type="button" data-video="../assets/video/reel-envelhecer.mp4" aria-label="Assistir"><span class="vidro">▶</span></button></div></figure><small>50 s</small><h3>Envelhecer com a sua melhor versão</h3></article>
-      <article class="video rev"><figure class="moldura" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><img src="../assets/video/reel-tempo.jpg" alt="" loading="lazy"><button type="button" data-video="../assets/video/reel-tempo.mp4" aria-label="Assistir"><span class="vidro">▶</span></button></div></figure><small>33 s</small><h3>O que mais muda com o tempo</h3></article>
+      <article class="video rev"><figure class="moldura" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><img src="../assets/video/reel-refem.jpg" alt="A Dra. responde: medo de ficar refém da harmonização" loading="lazy"><button type="button" data-video="../assets/video/reel-refem.mp4" aria-label="Assistir: A Dra. responde: medo de ficar refém da harmonização"><span class="vidro">▶</span></button></div></figure></article>
+      <article class="video rev"><figure class="moldura" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><img src="../assets/video/reel-natural2.jpg" alt="A Dra. responde: por que algumas ficam naturais e outras não" loading="lazy"><button type="button" data-video="../assets/video/reel-natural2.mp4" aria-label="Assistir: A Dra. responde: por que algumas ficam naturais e outras não"><span class="vidro">▶</span></button></div></figure></article>
+      <article class="video rev"><figure class="moldura" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><img src="../assets/video/reel-ml.jpg" alt="A Dra. responde: quantos ml eu preciso" loading="lazy"><button type="button" data-video="../assets/video/reel-ml.mp4" aria-label="Assistir: A Dra. responde: quantos ml eu preciso"><span class="vidro">▶</span></button></div></figure></article>
+      <article class="video rev"><figure class="moldura" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><img src="../assets/video/reel-detalhe.jpg" alt="A Dra. explica: melhorar um detalhe não basta" loading="lazy"><button type="button" data-video="../assets/video/reel-detalhe.mp4" aria-label="Assistir: A Dra. explica: melhorar um detalhe não basta"><span class="vidro">▶</span></button></div></figure></article>
     </div>
   </div>
 </section>
@@ -181,21 +182,7 @@
   </div>
 </section>
 
-<!-- 9. CHAMADA PARA A MENTORIA -->
-<section class="mentoria" id="mentoria">
-  <div class="mentoria__grid">
-    <div class="mentoria__video"><figure class="moldura filme" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><video src="../assets/mentoria/geral.mp4" poster="../assets/mentoria/geral.jpg" muted loop playsinline preload="none" data-auto aria-label="Vídeo da Mentoria Face Frame"></video><button class="filme__som vidro" type="button" data-som><span class="filme__ico" aria-hidden="true"></span><span class="filme__txt">Ouvir com som</span></button></div></figure></div>
-    <div class="mentoria__txt">
-      <p class="tag rev">Para profissionais</p>
-      <h2 class="rev">Mentoria <em>Face Frame.</em></h2>
-      <p class="sub rev">Para profissionais da harmonização facial que querem aprender o planejamento da Dra. Nathalia: como avaliar, definir prioridades e montar o plano do rosto inteiro.</p>
-      <div class="mentoria__info rev"><span><b>2 dias</b>20 horas</span><span><b>1 e 2 de abril</b>Próxima turma · 2027</span></div>
-      <div class="rev"><a class="btn" href="#profissionais" data-ir="profissionais"><span class="btn__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Conhecer a mentoria</a></div>
-    </div>
-  </div>
-</section>
-
-<!-- 10. FINAL -->
+<!-- 9. FINAL -->
 <section class="final">
   <div class="marca-ff" aria-hidden="true">{{FF}}</div>
   <p class="tag rev">Sua primeira consulta</p>
@@ -215,7 +202,7 @@
       <p class="entrada__cro">Para profissionais · Curso presencial</p>
       <h1>Mentoria<br><em>Face Frame.</em></h1>
       <p class="sub">Para profissionais da harmonização facial que já trabalham com injetáveis e querem mais segurança no planejamento. Em 2 dias, o raciocínio por trás do rosto inteiro: diagnóstico, planejamento e técnica.</p>
-      <div class="fatos"><div><b>2 dias</b><small>presenciais</small></div><div><b>20 h</b><small>de aula</small></div><div><b>Grupo</b><small>ou individual</small></div><div><b>1 e 2 de abril</b><small>próxima turma · 2027</small></div></div>
+      <div class="fatos"><div><b>2 dias</b><small>presenciais</small></div><div><b>20 h</b><small>de aula</small></div><div><b>Grupo</b><small>ou individual</small></div><div><b>Em breve</b><small>próxima turma</small></div></div>
       <div class="entrada__acoes">
         <a class="btn" data-wa="{{MSG_PRO}}" href="#"><span class="btn__ico">{{ZAP}}</span>Fazer minha aplicação</a>
         <a class="link" href="#programa">Ver o programa</a>
@@ -263,19 +250,6 @@
   </div>
 </section>
 
-<section class="pro-dentro">
-  <div class="wrap">
-    <p class="tag rev">Por dentro da mentoria</p>
-    <h2 class="rev">Dois dias <em>na NB Clinic.</em></h2>
-    <div class="mosaico rev">
-      <figure class="m1"><img src="../assets/site/mentoria-ensinando.jpg" alt="A Dra. Nathalia explicando o planejamento a uma aluna" loading="lazy"></figure>
-      <figure class="m2"><img src="../assets/site/mentoria-sala.jpg" alt="Aula na sala da NB Clinic" loading="lazy"></figure>
-      <figure class="m3"><img src="../assets/site/mentoria-apostila.jpg" alt="Material didático do Face Frame" loading="lazy"></figure>
-      <figure class="m4"><img src="../assets/site/mentoria-brinde.jpg" alt="Alunas comemorando o fim da mentoria" loading="lazy"></figure>
-    </div>
-  </div>
-</section>
-
 <section class="depo" id="depoimentos">
   <div class="wrap">
     <p class="tag rev">Depoimentos</p>
@@ -293,18 +267,18 @@
 <section class="claro pro-quem" id="para-quem">
   <div class="wrap">
     <p class="tag rev">Para quem é</p>
-    <h2 class="rev">Não é para quem <em>está começando.</em></h2>
+    <h2 class="rev">Não é para todo mundo. <em>E tudo bem.</em></h2>
     <div class="paraquem">
       <div class="rev"><h3>É para você se</h3><ul>
-        <li>Já trabalha com injetáveis</li>
-        <li>Injeta bem, mas ainda tem dúvida com a paciente na cadeira</li>
-        <li>Quer planejar o rosto inteiro com método, não por região</li>
-        <li>Quer acompanhamento próximo, com correção individual</li>
+        <li>Já trabalha com injetáveis e sente que pode ir muito além</li>
+        <li>Já saiu de um atendimento pensando: “será que fiz o melhor por ela?”</li>
+        <li>Quer olhar para um rosto e saber, com segurança, por onde começar</li>
+        <li>Está pronta para ser corrigida, crescer e mudar a forma como trabalha</li>
       </ul></div>
       <div class="rev paraquem__nao"><h3>Não é para você se</h3><ul>
-        <li>Nunca aplicou injetáveis</li>
-        <li>Procura um curso grande, só de teoria</li>
-        <li>Quer protocolo pronto para repetir em todo rosto</li>
+        <li>Ainda não trabalha com injetáveis</li>
+        <li>Está confortável onde está e não quer mudar nada</li>
+        <li>Procura uma receita pronta, igual para todo rosto</li>
       </ul></div>
     </div>
   </div>
@@ -345,7 +319,7 @@
 
 <section class="final">
   <div class="marca-ff" aria-hidden="true">{{FF}}</div>
-  <p class="tag rev">Próxima turma · 1 e 2 de abril de 2027</p>
+  <p class="tag rev">Próxima turma · em breve</p>
   <h2 class="rev">Planeje com <em>método.</em></h2>
   <p class="sub rev">Faça sua aplicação. A equipe confirma o seu perfil, o formato e as datas.</p>
   <a class="btn rev" data-wa="{{MSG_PRO}}" href="#"><span class="btn__ico">{{ZAP}}</span>Fazer minha aplicação</a>
@@ -360,7 +334,7 @@
   </div>
   <div class="rodape__links">
     <a href="https://www.instagram.com/dra.nathaliabovolon/" target="_blank" rel="noopener">Instagram</a>
-    <a href="#inicio" data-ir="pacientes" data-de="profissionais" hidden>Para você</a>
+    <a href="#inicio" data-ir="pacientes" data-de="profissionais" hidden>Para pacientes</a>
     <a href="#profissionais" data-ir="profissionais" data-de="pacientes">Mentoria para profissionais</a>
   </div>
   <p class="rodape__nota">Imagens de pacientes publicadas com autorização por escrito, conforme as normas do Conselho Federal de Odontologia. Resultados variam de pessoa para pessoa. Este site não substitui a avaliação presencial.</p>

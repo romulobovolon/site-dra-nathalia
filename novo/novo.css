@@ -55,7 +55,9 @@ h2 em{color:var(--rubi-vivo)}
 .btn--escuro::after{background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.18) 50%,transparent 65%)}
 .btn--vidro{color:var(--osso);padding:15px 26px;gap:12px}
 .btn--vidro::after{background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%)}
-.btn--topo{padding:11px 20px;font-size:13px}
+.btn--topo{padding:5px 18px 5px 5px;gap:10px;font-size:13px}
+.btn--topo .btn__ico{width:32px;height:32px}
+.btn--topo svg{width:16px;height:16px}
 .link{font-size:14px;letter-spacing:.06em;text-decoration:none;padding-bottom:4px;opacity:.9;
   background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .6s var(--ease)}
 .link:hover{background-size:0 1px;background-position:100% 100%}
@@ -211,6 +213,23 @@ h2 em{color:var(--rubi-vivo)}
 .obra:hover img{transform:scale(1.03)}
 .contador{font-size:12px;letter-spacing:.2em;opacity:.6;text-align:center;margin-top:18px}
 .aviso{font-size:12px;opacity:.55;text-align:center;margin-top:10px}
+.galeria__mais{display:flex;justify-content:center;margin-top:34px}
+
+/* página com mais casos */
+.casos-topo{padding:clamp(130px,16vw,190px) 0 clamp(40px,6vw,70px);background:var(--brilho),var(--noite)}
+.casos-topo h1{font-size:clamp(42px,6vw,88px)}
+.casos-topo h1 em{color:var(--rose)}
+.casos-lista{padding:0 0 clamp(90px,12vw,150px);background:var(--noite)}
+.casos-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+.caso.moldura{padding:10px}
+.caso .moldura__midia{aspect-ratio:4/3;cursor:zoom-in}
+.caso img{transition:transform 1.2s var(--ease)}
+.caso:hover img{transform:scale(1.03)}
+.casos-lista .aviso{margin-top:34px}
+.topo__voltar{margin-left:auto;font-size:13px;letter-spacing:.08em;text-decoration:none;opacity:.85;white-space:nowrap}
+.topo__voltar:hover{opacity:1}
+@media(max-width:1000px){.casos-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.casos-grade{grid-template-columns:minmax(0,1fr);gap:14px}.caso.moldura{padding:8px}.topo__voltar{margin-right:10px}}
 
 /* 6. vídeos */
 .videos{padding:clamp(90px,13vw,150px) 0;background:linear-gradient(180deg,var(--vinho),#33100F)}

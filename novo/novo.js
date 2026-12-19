@@ -30,7 +30,7 @@
 
   // topo e barra
   const topo = document.getElementById('topo'), barra = document.getElementById('barra');
-  const rolar = () => { const y = scrollY; topo.classList.toggle('solido', y > 40); barra.classList.toggle('visivel', y > innerHeight * .8); linhaMetodo(); };
+  const rolar = () => { const y = scrollY; topo.classList.toggle('solido', y > 40); barra.classList.toggle('visivel', barra.hasAttribute('data-sempre') || y > innerHeight * .8); linhaMetodo(); };
   addEventListener('scroll', rolar, { passive: true });
 
   // linha do método
@@ -52,19 +52,20 @@
   document.querySelectorAll('.rev,[data-moldura]').forEach(el => io.observe(el));
 
   // galeria
-  const trilho = document.getElementById('trilho'), obras = [...trilho.children], prog = document.getElementById('progresso');
+  const trilho = document.getElementById('trilho'), obras = trilho ? [...trilho.children] : [], prog = document.getElementById('progresso');
   const setas = [...document.querySelectorAll('[data-seta]')];
   const passo = () => (obras[1] ? obras[1].offsetLeft - obras[0].offsetLeft : trilho.clientWidth);
   const estado = () => {
+    if (!trilho) return;
     const max = trilho.scrollWidth - trilho.clientWidth, x = trilho.scrollLeft;
     const vis = trilho.clientWidth / trilho.scrollWidth;
     if (prog) { prog.style.width = (vis * 100) + '%'; prog.style.left = (max > 0 ? (x / max) * (100 - vis * 100) : 0) + '%'; }
     setas.forEach(b => { b.disabled = +b.dataset.seta < 0 ? x < 4 : x > max - 4; });
   };
-  trilho.addEventListener('scroll', estado, { passive: true }); addEventListener('resize', estado); estado();
+  if (trilho) trilho.addEventListener('scroll', estado, { passive: true }); addEventListener('resize', estado); estado();
   setas.forEach(b => b.addEventListener('click', () => trilho.scrollBy({ left: +b.dataset.seta * passo(), behavior: 'smooth' })));
   const ver = document.getElementById('ver');
-  obras.forEach((o, i) => o.querySelector('.moldura__midia').addEventListener('click', () => {
+  document.querySelectorAll('.obra, .caso').forEach(o => o.querySelector('.moldura__midia').addEventListener('click', () => {
     ver.querySelector('img').src = o.querySelector('img').src;
     ver.showModal();
   }));
@@ -103,7 +104,7 @@
     setTimeout(ciclo, 1300);
   }
 
-  // abas do próprio site: Para você / Para profissionais
+  // abas do próprio site: Para pacientes / Para profissionais
   const PRO = ['profissionais', 'programa', 'depoimentos', 'para-quem', 'quem-ensina', 'duvidas-pro'];
   const pilula = document.querySelector('.abas__pilula');
   const moverPilula = () => { const a = document.querySelector('.abas a[aria-selected="true"]'); if (a && pilula) { pilula.style.left = a.offsetLeft + 'px'; pilula.style.width = a.offsetWidth + 'px'; } };
