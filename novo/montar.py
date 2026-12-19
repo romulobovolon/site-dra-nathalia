@@ -13,5 +13,9 @@ msgpro='Olá! Sou profissional e quero fazer minha aplicação para a Mentoria F
 t=t.replace('{{VITRINE}}',vit).replace('{{FF}}',open('novo/ff.svg').read()).replace('{{MSG_PRO}}',msgpro)
 t=t.replace('{{TRACO}}',open('novo/traco.svg').read()).replace('{{OBRAS}}',obras).replace('{{TOTAL}}',str(len(casos)).zfill(2)).replace('{{FAQ}}',faq).replace('{{ZAP}}',zap)
 assert '{{' not in t
+import hashlib
+for f in ('novo.css','novo.js'):
+    h=hashlib.md5(open('novo/'+f,'rb').read()).hexdigest()[:8]
+    t=t.replace('"'+f+'"','"'+f+'?v='+h+'"')
 open('novo/index.html','w').write(t)
 print(len(casos),'casos')
