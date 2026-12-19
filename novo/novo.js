@@ -52,18 +52,20 @@
   document.querySelectorAll('.rev,[data-moldura]').forEach(el => io.observe(el));
 
   // galeria
-  const trilho = document.getElementById('trilho'), obras = [...trilho.children], cont = document.getElementById('contador');
-  const total = String(obras.length).padStart(2, '0');
-  const atual = () => { const c = trilho.scrollLeft + trilho.clientWidth / 2; let m = 0, d = 1e9; obras.forEach((o, i) => { const x = Math.abs(o.offsetLeft + o.offsetWidth / 2 - c); if (x < d) { d = x; m = i; } }); return m; };
-  trilho.addEventListener('scroll', () => { cont.textContent = String(atual() + 1).padStart(2, '0') + ' / ' + total; }, { passive: true });
-  document.querySelectorAll('[data-seta]').forEach(b => b.addEventListener('click', () => {
-    const i = Math.min(obras.length - 1, Math.max(0, atual() + +b.dataset.seta));
-    obras[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-  }));
+  const trilho = document.getElementById('trilho'), obras = [...trilho.children], prog = document.getElementById('progresso');
+  const setas = [...document.querySelectorAll('[data-seta]')];
+  const passo = () => (obras[1] ? obras[1].offsetLeft - obras[0].offsetLeft : trilho.clientWidth);
+  const estado = () => {
+    const max = trilho.scrollWidth - trilho.clientWidth, x = trilho.scrollLeft;
+    const vis = trilho.clientWidth / trilho.scrollWidth;
+    if (prog) { prog.style.width = (vis * 100) + '%'; prog.style.left = (max > 0 ? (x / max) * (100 - vis * 100) : 0) + '%'; }
+    setas.forEach(b => { b.disabled = +b.dataset.seta < 0 ? x < 4 : x > max - 4; });
+  };
+  trilho.addEventListener('scroll', estado, { passive: true }); addEventListener('resize', estado); estado();
+  setas.forEach(b => b.addEventListener('click', () => trilho.scrollBy({ left: +b.dataset.seta * passo(), behavior: 'smooth' })));
   const ver = document.getElementById('ver');
   obras.forEach((o, i) => o.querySelector('.moldura__midia').addEventListener('click', () => {
     ver.querySelector('img').src = o.querySelector('img').src;
-    ver.querySelector('.etiqueta span').textContent = 'Nº ' + String(i + 1).padStart(2, '0') + ' · Antes e depois';
     ver.showModal();
   }));
   ver.addEventListener('click', e => { if (e.target === ver || e.target.hasAttribute('data-fechar')) ver.close(); });
@@ -71,8 +73,19 @@
   // vídeos: só carregam no toque
   document.querySelectorAll('[data-video]').forEach(b => b.addEventListener('click', () => {
     const v = document.createElement('video');
-    v.src = b.dataset.video; v.controls = true; v.playsInline = true; v.autoplay = true;
+    v.src = b.dataset.video; v.controls = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
+    document.querySelectorAll('video').forEach(o => { if (!o.paused) { o.pause(); } });
     b.parentElement.replaceChildren(v);
+  }));
+
+  // vídeo da mentoria: roda sem som quando aparece; o botão liga o som
+  const autos = [...document.querySelectorAll('video[data-auto]')];
+  const ioV = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .35 });
+  autos.forEach(v => ioV.observe(v));
+  document.querySelectorAll('[data-som]').forEach(b => b.addEventListener('click', () => {
+    const v = b.parentElement.querySelector('video');
+    if (v.muted) { autos.forEach(o => { if (o !== v) { o.muted = true; o.closest('.moldura__midia').querySelector('[data-som]').classList.remove('ligado'); } }); v.muted = false; v.currentTime = 0; v.play().catch(() => {}); b.classList.add('ligado'); b.querySelector('.filme__txt').textContent = 'Som ligado'; }
+    else { v.muted = true; b.classList.remove('ligado'); b.querySelector('.filme__txt').textContent = 'Ouvir com som'; }
   }));
 
   // vitrine: vários casos, antes → a linha passa → depois → próximo
@@ -91,7 +104,7 @@
   }
 
   // abas do próprio site: Para você / Para profissionais
-  const PRO = ['profissionais', 'programa', 'para-quem', 'quem-ensina', 'duvidas-pro'];
+  const PRO = ['profissionais', 'programa', 'depoimentos', 'para-quem', 'quem-ensina', 'duvidas-pro'];
   const pilula = document.querySelector('.abas__pilula');
   const moverPilula = () => { const a = document.querySelector('.abas a[aria-selected="true"]'); if (a && pilula) { pilula.style.left = a.offsetLeft + 'px'; pilula.style.width = a.offsetWidth + 'px'; } };
   function abrir(aba, alvo, suave) {
@@ -99,7 +112,7 @@
     document.querySelectorAll('main.aba').forEach(m => { m.hidden = m.dataset.aba !== aba; });
     document.querySelectorAll('[data-de]').forEach(el => { el.hidden = el.dataset.de !== aba; });
     document.querySelectorAll('.abas a').forEach(a => a.setAttribute('aria-selected', a.dataset.ir === aba ? 'true' : 'false'));
-    moverPilula(); medir();
+    moverPilula(); medir(); estado();
     document.querySelectorAll('main:not([hidden]) .rev:not(.on), main:not([hidden]) [data-moldura]:not(.ativa)').forEach(el => io.observe(el));
     const el = alvo && document.getElementById(alvo);
     if (el && !['inicio', 'profissionais'].includes(alvo)) requestAnimationFrame(() => el.scrollIntoView({ behavior: suave ? 'smooth' : 'auto' }));

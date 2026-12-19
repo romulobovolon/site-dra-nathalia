@@ -190,13 +190,23 @@ h2 em{color:var(--rubi-vivo)}
 .galeria{padding:clamp(90px,13vw,170px) 0 clamp(70px,9vw,120px);background:var(--brilho),var(--noite)}
 .galeria h2 em,.videos h2 em,.fora h2 em,.mentoria h2 em,.final h2 em,.pro-topo h1 em,.pro-aprende h2 em,.pro-dentro h2 em{color:var(--rose)}
 .galeria__topo{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
-.galeria__setas{display:flex;gap:10px}
-.galeria__setas button{font-family:Arial,sans-serif;width:54px;height:54px;border-radius:50%;font-size:20px;transition:transform .4s var(--ease)}
-.galeria__setas button:hover{transform:scale(1.06)}
-.trilho{display:flex;gap:clamp(18px,3vw,44px);overflow-x:auto;scroll-snap-type:x mandatory;padding:60px var(--pad) 20px;scrollbar-width:none}
+/* carrossel contido, com as setas nas laterais */
+.carrossel{position:relative;width:min(1240px,100%);margin:56px auto 0;padding:0 var(--pad)}
+.trilho{--g:clamp(14px,2vw,26px);display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .trilho::-webkit-scrollbar{display:none}
-.obra{flex:0 0 min(520px,82vw);scroll-snap-align:center;text-align:left}
+.obra{flex:0 0 calc((100% - var(--g))/2);scroll-snap-align:start;text-align:left}
+.obra.moldura{padding:12px}
 .obra .moldura__midia{aspect-ratio:4/3;cursor:zoom-in}
+.carrossel__seta{position:absolute;top:50%;z-index:4;width:56px;height:56px;margin-top:-28px;border-radius:50%;display:grid;place-items:center;color:var(--osso);
+  background:linear-gradient(135deg,rgba(42,11,13,.55),rgba(42,11,13,.3));transition:transform .4s var(--ease),opacity .4s}
+.carrossel__seta svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.carrossel__seta--esq{left:calc(var(--pad) - 28px)}
+.carrossel__seta--dir{right:calc(var(--pad) - 28px)}
+.carrossel__seta:hover{transform:scale(1.07)}
+.carrossel__seta:disabled{opacity:0;pointer-events:none}
+.progresso{position:relative;width:min(320px,60vw);height:1px;margin:34px auto 0;background:rgba(233,229,224,.18)}
+.progresso i{position:absolute;top:-.5px;height:2px;left:0;width:20%;background:var(--rose);transition:left .25s linear}
+@media(max-width:900px){.obra{flex-basis:86%}.carrossel__seta{width:46px;height:46px;margin-top:-23px}.carrossel__seta--esq{left:6px}.carrossel__seta--dir{right:6px}}
 .obra img{transition:transform 1.2s var(--ease)}
 .obra:hover img{transform:scale(1.03)}
 .contador{font-size:12px;letter-spacing:.2em;opacity:.6;text-align:center;margin-top:18px}
@@ -239,12 +249,13 @@ details p{padding:0 0 26px;max-width:36em;opacity:.85}
 /* 9. chamada da mentoria */
 .mentoria{position:relative;overflow:hidden;background:var(--brilho),var(--vinho)}
 .mentoria__grid{display:grid;grid-template-columns:1fr 1fr;min-height:560px}
-.mentoria__foto{background:url("../assets/site/mentoria-ensinando.jpg") center/cover}
+.mentoria__video{display:grid;place-items:center;padding:clamp(50px,7vw,100px) var(--pad) clamp(50px,7vw,100px) max(var(--pad),calc((100vw - 1240px)/2 + var(--pad)))}
+.mentoria__video .filme{width:min(360px,78vw)}
 .mentoria__txt{padding:clamp(60px,8vw,110px) var(--pad);display:flex;flex-direction:column;justify-content:center}
 .mentoria__txt h2{font-size:clamp(40px,4.6vw,66px)}
 .mentoria__info{display:flex;gap:30px;flex-wrap:wrap;margin:30px 0 36px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
 .mentoria__info b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:0;text-transform:none}
-@media(max-width:900px){.mentoria__grid{grid-template-columns:1fr}.mentoria__foto{min-height:300px}}
+@media(max-width:900px){.mentoria__grid{grid-template-columns:1fr}.mentoria__video{padding:70px var(--pad) 0}}
 
 /* 10. final (monograma ff gigante, tom sobre tom, como no brandbook) */
 .final{position:relative;overflow:hidden;padding:clamp(110px,15vw,200px) var(--pad);text-align:center;
@@ -270,7 +281,7 @@ details p{padding:0 0 26px;max-width:36em;opacity:.85}
 .pro-topo__grid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,90px);align-items:center}
 .pro-topo h1{font-size:clamp(46px,6.4vw,100px)}
 .pro-topo .sub{max-width:30em}
-.pro-topo .moldura__midia{aspect-ratio:4/5}
+.pro-topo .filme{width:min(380px,100%);justify-self:center}
 .fatos{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:0;margin-top:38px}
 .fatos div{padding:0 24px;border-left:1px solid rgba(233,229,224,.22)}
 .fatos div:first-child{padding-left:0;border-left:0}
@@ -333,3 +344,22 @@ dialog button{position:fixed;top:18px;right:22px;width:48px;height:48px;border-r
 .tag.tag{font-size:11px;margin-top:0;margin-bottom:22px;max-width:none;opacity:.75;line-height:1.4}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition-duration:.01s!important}}
 @media(max-width:600px){.etiqueta{font-size:10px;letter-spacing:.12em}}
+
+/* vídeo da mentoria (roda sem som; o botão liga o som) */
+.filme .moldura__midia{aspect-ratio:9/16;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.filme video{width:100%;height:100%;object-fit:cover}
+.filme__som{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(42,11,13,.55),rgba(42,11,13,.3));color:#fff;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;white-space:nowrap;transition:transform .4s var(--ease)}
+.filme__som:hover{transform:translateX(-50%) scale(1.04)}
+.filme__ico{width:16px;height:16px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9h4l5-4v14l-5-4H4z'/%3E%3Cpath d='M16 9l5 6M21 9l-5 6' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9h4l5-4v14l-5-4H4z'/%3E%3Cpath d='M16 9l5 6M21 9l-5 6' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/contain no-repeat}
+.filme__som.ligado .filme__ico{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9h4l5-4v14l-5-4H4z'/%3E%3Cpath d='M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9h4l5-4v14l-5-4H4z'/%3E%3Cpath d='M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E")}
+
+/* depoimentos das alunas */
+.depo{padding:clamp(90px,12vw,150px) 0;background:var(--brilho),var(--noite)}
+.depo h2 em{color:var(--rose)}
+@media(min-width:1101px){.depo__lista{grid-template-columns:repeat(5,1fr)}}
+.depo .video h3{font-size:19px}
+@media(max-width:1100px) and (min-width:901px){.depo__lista{grid-template-columns:repeat(3,1fr)}}

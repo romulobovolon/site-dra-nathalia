@@ -28,6 +28,7 @@
     </nav>
     <nav class="topo__nav" data-de="profissionais" hidden>
       <a href="#programa">Programa</a>
+      <a href="#depoimentos">Depoimentos</a>
       <a href="#para-quem">Para quem</a>
       <a href="#quem-ensina">Quem ensina</a>
       <a href="#duvidas-pro">Dúvidas</a>
@@ -56,7 +57,6 @@
     <svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg>
     <div class="moldura__midia vitrine__palco" id="vitrine">{{VITRINE}}
       <span class="chip vidro vitrine__fase" id="vitrine-fase">Antes</span>
-      <span class="chip vidro vitrine__cro">Dra. Nathalia Bovolon · <span class="nw">CRO-MT 8903</span></span>
     </div>
   </figure>
 </section>
@@ -127,10 +127,13 @@
       <h2 class="rev">Casos reais. <em>Cada um com o seu plano.</em></h2>
       <p class="sub rev">Todos atendidos pela própria Dra. Nathalia. Toque em um caso para ver de perto.</p>
     </div>
-    <div class="galeria__setas"><button class="vidro" type="button" data-seta="-1" aria-label="Caso anterior">←</button><button class="vidro" type="button" data-seta="1" aria-label="Próximo caso">→</button></div>
   </div>
-  <div class="trilho" id="trilho">{{OBRAS}}</div>
-  <p class="contador" id="contador">01 / {{TOTAL}}</p>
+  <div class="carrossel rev">
+    <button class="carrossel__seta carrossel__seta--esq vidro" type="button" data-seta="-1" aria-label="Caso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="trilho" id="trilho">{{OBRAS}}</div>
+    <button class="carrossel__seta carrossel__seta--dir vidro" type="button" data-seta="1" aria-label="Próximo caso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="progresso" aria-hidden="true"><i id="progresso"></i></div>
   <p class="aviso">Antes e depois. Os resultados variam de pessoa para pessoa.</p>
 </section>
 
@@ -181,13 +184,13 @@
 <!-- 9. CHAMADA PARA A MENTORIA -->
 <section class="mentoria" id="mentoria">
   <div class="mentoria__grid">
-    <div class="mentoria__foto" role="img" aria-label="Dra. Nathalia ensinando na mentoria"></div>
+    <div class="mentoria__video"><figure class="moldura filme" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><video src="../assets/mentoria/geral.mp4" poster="../assets/mentoria/geral.jpg" muted loop playsinline preload="none" data-auto aria-label="Vídeo da Mentoria Face Frame"></video><button class="filme__som vidro" type="button" data-som><span class="filme__ico" aria-hidden="true"></span><span class="filme__txt">Ouvir com som</span></button></div></figure></div>
     <div class="mentoria__txt">
       <p class="tag rev">Para profissionais</p>
       <h2 class="rev">Mentoria <em>Face Frame.</em></h2>
       <p class="sub rev">Para profissionais da harmonização facial que querem aprender o planejamento da Dra. Nathalia: como avaliar, definir prioridades e montar o plano do rosto inteiro.</p>
       <div class="mentoria__info rev"><span><b>2 dias</b>20 horas</span><span><b>1 e 2 de abril</b>Próxima turma · 2027</span></div>
-      <div class="rev"><a class="btn btn--vidro vidro" href="#profissionais" data-ir="profissionais">Conhecer a mentoria <span aria-hidden="true">→</span></a></div>
+      <div class="rev"><a class="btn" href="#profissionais" data-ir="profissionais"><span class="btn__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Conhecer a mentoria</a></div>
     </div>
   </div>
 </section>
@@ -218,10 +221,7 @@
         <a class="link" href="#programa">Ver o programa</a>
       </div>
     </div>
-    <figure class="moldura" data-moldura>
-      <svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg>
-      <div class="moldura__midia"><img src="../assets/site/mentoria-certificado.jpg" alt="A Dra. Nathalia com uma aluna e o certificado da mentoria" loading="lazy"></div>
-    </figure>
+    <figure class="moldura filme" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><video src="../assets/mentoria/geral.mp4" poster="../assets/mentoria/geral.jpg" muted loop playsinline preload="none" data-auto aria-label="Vídeo da Mentoria Face Frame"></video><button class="filme__som vidro" type="button" data-som><span class="filme__ico" aria-hidden="true"></span><span class="filme__txt">Ouvir com som</span></button></div></figure>
   </div>
 </section>
 
@@ -272,6 +272,20 @@
       <figure class="m2"><img src="../assets/site/mentoria-sala.jpg" alt="Aula na sala da NB Clinic" loading="lazy"></figure>
       <figure class="m3"><img src="../assets/site/mentoria-apostila.jpg" alt="Material didático do Face Frame" loading="lazy"></figure>
       <figure class="m4"><img src="../assets/site/mentoria-brinde.jpg" alt="Alunas comemorando o fim da mentoria" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="depo" id="depoimentos">
+  <div class="wrap">
+    <p class="tag rev">Depoimentos</p>
+    <h2 class="rev">Quem já fez <em>conta como foi.</em></h2>
+    <div class="videos__lista depo__lista">
+      <article class="video rev"><figure class="moldura" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><img src="../assets/mentoria/dep1.jpg" alt="" loading="lazy"><button type="button" data-video="../assets/mentoria/dep1.mp4" aria-label="Assistir ao depoimento"><span class="vidro">▶</span></button></div></figure><small>Aluna · 51 s</small><h3>“Esse curso foi um divisor de águas.”</h3></article>
+      <article class="video rev"><figure class="moldura" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><img src="../assets/mentoria/dep2.jpg" alt="" loading="lazy"><button type="button" data-video="../assets/mentoria/dep2.mp4" aria-label="Assistir ao depoimento"><span class="vidro">▶</span></button></div></figure><small>Mentorada · 22 s</small><h3>Laura Schwanck</h3></article>
+      <article class="video rev"><figure class="moldura" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><img src="../assets/mentoria/dep3.jpg" alt="" loading="lazy"><button type="button" data-video="../assets/mentoria/dep3.mp4" aria-label="Assistir ao depoimento"><span class="vidro">▶</span></button></div></figure><small>Aluna · 29 s</small><h3>“Meu primeiro curso com ela me deu muito conhecimento.”</h3></article>
+      <article class="video rev"><figure class="moldura" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><img src="../assets/mentoria/dep4.jpg" alt="" loading="lazy"><button type="button" data-video="../assets/mentoria/dep4.mp4" aria-label="Assistir ao depoimento"><span class="vidro">▶</span></button></div></figure><small>Mentorada · 44 s</small><h3>Sophia Castro</h3></article>
+      <article class="video rev"><figure class="moldura" data-moldura><svg class="moldura__linha" aria-hidden="true"><rect x="0.5" y="0.5" width="100%" height="100%"/></svg><div class="moldura__midia"><img src="../assets/mentoria/dep5.jpg" alt="" loading="lazy"><button type="button" data-video="../assets/mentoria/dep5.mp4" aria-label="Assistir ao depoimento"><span class="vidro">▶</span></button></div></figure><small>Aluna · 16 s</small><h3>“Ela conseguiu tirar o meu medo.”</h3></article>
     </div>
   </div>
 </section>
@@ -357,7 +371,7 @@
   <a class="btn" data-wa="{{MSG_PRO}}" href="#" data-de="profissionais" hidden><span class="btn__ico">{{ZAP}}</span>Fazer minha aplicação</a>
 </div>
 
-<dialog id="ver"><button type="button" class="vidro" aria-label="Fechar" data-fechar>×</button><img alt=""><p class="etiqueta"><span></span><span>Dra. Nathalia Bovolon · <span class="nw">CRO-MT 8903</span></span></p></dialog>
+<dialog id="ver"><button type="button" class="vidro" aria-label="Fechar" data-fechar>×</button><img alt=""></dialog>
 
 <script src="novo.js"></script>
 </body>
